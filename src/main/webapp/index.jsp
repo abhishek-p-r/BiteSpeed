@@ -47,41 +47,18 @@
                       window.isUserLoggedIn = "<%= isUserLoggedIn %>" === "true";
                     </script>
 
-                    <!-- Smart Loader Control: Show ONLY on manual browser refresh or initial visit -->
-                    <script>
-                      (function () {
-                        try {
-                          var navEntries = (performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
-                          var isReload = navEntries.length > 0 && navEntries[0].type === 'reload';
-                          var isFirstVisit = !sessionStorage.getItem('bitespeed_visited');
-
-                          if (!isReload && !isFirstVisit) {
-                            // Synchronously hide loader CSS before body renders to eliminate flash
-                            document.write('<style>#loader { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; } body.loading { overflow: auto !important; background: transparent !important; }</style>');
-                            document.addEventListener('DOMContentLoaded', function () {
-                              document.body.classList.remove('loading');
-                              document.body.style.overflow = '';
-                              var ldr = document.getElementById('loader');
-                              if (ldr) ldr.remove();
-                            });
-                          } else {
-                            sessionStorage.setItem('bitespeed_visited', 'true');
-                          }
-                        } catch (e) { }
-                      })();
-                    </script>
+                
 
                     <!-- Prevent Flash of Unstyled Content while loading -->
                     <style>
-                      body.loading {
-                        overflow: hidden;
-                        background: #050505 !important;
-                      }
+          /* Loading screen disabled */
+body {
+    overflow-x: hidden;
+}
 
-                      body.loading>*:not(#loader):not(.cursor):not(.cursor-ring):not(.noise) {
-                        display: none !important;
-                      }
-
+#loader {
+    display: none !important;
+}
                       /* Hero 3D Canvas */
                       #hero-canvas {
                         width: 100%;
@@ -309,7 +286,7 @@
                     </style>
                   </head>
 
-                  <body class="loading">
+                  <body>
                     <!-- PROMO BANNER REMOVED -->
                     <!-- CURSOR -->
                     <div class="cursor" id="cursor"></div>
