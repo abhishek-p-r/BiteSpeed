@@ -26,6 +26,8 @@
                     <link
                       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
                       rel="stylesheet" />
+<link rel="icon" type="image/x-icon"
+      href="${pageContext.request.contextPath}/favicon.ico">
                     <meta name="description"
                       content="BiteSpeed — Luxury food delivery from handpicked restaurants. 30-minute delivery guarantee across India." />
                     <meta property="og:title" content="BiteSpeed — Luxury Food Delivery" />
