@@ -1,3 +1,4 @@
+
 package com.tap.utility;
 
 import java.sql.Connection;
@@ -6,77 +7,34 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-
     private static final String URL =
-            "jdbc:mysql://localhost:3306/tap_foods?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
-
-    private static final String USER = "root";
-
-    private static final String[] PASSWORDS = {
-        "Black@hider3306",
-        "root",
-        "root123",
-        "123456",
-        "admin",
-        "mysql",
-        "password",
-        ""
-    };
-
-    private static String workingPassword = null;
+        "jdbc:mysql://mysql-3c7b1aaa-abhishekp08280-d600.e.aivencloud.com:12946/tap_foods?sslMode=REQUIRED&serverTimezone=UTC";
 
     public static Connection getConnection() {
-        Connection con = null;
+
+        String user = System.getenv("DB_USERNAME");
+        String password = System.getenv("DB_PASSWORD");
+
+        if (user == null || password == null) {
+            System.err.println("Database credentials missing!");
+            return null;
+        }
 
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
 
-            if (workingPassword != null) {
-                try {
-                    con = DriverManager.getConnection(URL, USER, workingPassword);
-                    if (con != null) return con;
-                } catch (SQLException e) {
-                    workingPassword = null;
-                }
-            }
+            Connection con = DriverManager.getConnection(
+                URL, user, password
+            );
 
-            for (String pass : PASSWORDS) {
-                try {
-                    con = DriverManager.getConnection(URL, USER, pass);
-                    if (con != null) {
-                        workingPassword = pass;
-                        System.out.println("Database Connected Successfully to tap_foods");
-                        ensureSchema(con);
-                        return con;
-                    }
-                } catch (SQLException ignored) {
-                    // Try next password
-                }
-            }
+            System.out.println("Aiven MySQL Connected Successfully!");
 
-            // Fallback attempt
-            con = DriverManager.getConnection(URL, USER, PASSWORDS[0]);
+            return con;
 
-        } catch(ClassNotFoundException e) {
-            System.out.println("MySQL Driver Missing");
+        } catch (ClassNotFoundException | SQLException e) {
+            System.err.println("Database connection failed!");
             e.printStackTrace();
-        } catch(SQLException e) {
-            System.out.println("Database Connection Failed for tap_foods");
-            e.printStackTrace();
+            return null;
         }
-
-        return con;
-    }
-
-    private static boolean schemaChecked = false;
-
-    private static synchronized void ensureSchema(Connection con) {
-        if (schemaChecked) return;
-        schemaChecked = true;
-        try (java.sql.Statement st = con.createStatement()) {
-            try { st.executeUpdate("ALTER TABLE menu MODIFY COLUMN image_path LONGTEXT"); } catch (Exception ignored) {}
-            try { st.executeUpdate("ALTER TABLE menu_items MODIFY COLUMN image LONGTEXT"); } catch (Exception ignored) {}
-            try { st.executeUpdate("ALTER TABLE menu_items MODIFY COLUMN image_path LONGTEXT"); } catch (Exception ignored) {}
-        } catch (Exception ignored) {}
     }
 }
