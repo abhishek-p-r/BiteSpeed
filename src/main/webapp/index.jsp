@@ -847,7 +847,9 @@
                             if (dbRestaurants != null && !dbRestaurants.isEmpty()) {
                             for (Restaurant restaurant : dbRestaurants) {
                             String emoji = "🍽️";
-                            String ctype = restaurant.getCuisineType().toLowerCase();
+                          String ctype = restaurant.getCuisineType() == null
+        ? ""
+        : restaurant.getCuisineType().toLowerCase();
                             if (ctype.contains("italian")) emoji = "🇮🇹";
                             else if (ctype.contains("american")) emoji = "🍔";
                             else if (ctype.contains("healthy") || ctype.contains("salad")) emoji = "🥗";
@@ -940,7 +942,9 @@
                             if (dbMenus != null && !dbMenus.isEmpty()) {
                             for (Menu m : dbMenus) {
                             String cuisineCat = "indian"; // default: Indian
-                            String itemNameLower = m.getItemName().toLowerCase();
+                          String itemNameLower = m.getItemName() == null
+        ? ""
+        : m.getItemName().toLowerCase();
                             // South Indian
                             if (itemNameLower.contains("dosa") || itemNameLower.contains("idli")
                             || itemNameLower.contains("vada") || itemNameLower.contains("uttapam")
