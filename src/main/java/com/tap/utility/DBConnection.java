@@ -12,11 +12,13 @@ public class DBConnection {
 
     public static Connection getConnection() {
 
-        String user = System.getenv("DB_USERNAME");
-        String password = System.getenv("DB_PASSWORD");
+        String USER = System.getenv("DB_USERNAME");
+        String PASSWORD = System.getenv("DB_PASSWORD");
 
-        if (user == null || password == null) {
-            System.err.println("Database credentials missing!");
+        if (USER == null || USER.trim().isEmpty()
+                || PASSWORD == null || PASSWORD.isEmpty()) {
+
+            System.err.println("ERROR: Database credentials are missing!");
             return null;
         }
 
@@ -24,17 +26,26 @@ public class DBConnection {
             Class.forName("com.mysql.cj.jdbc.Driver");
 
             Connection con = DriverManager.getConnection(
-                URL, user, password
+                URL,
+                USER,
+                PASSWORD
             );
 
-            System.out.println("Aiven MySQL Connected Successfully!");
+            System.out.println("Database Connected Successfully to Aiven MySQL!");
 
             return con;
 
-        } catch (ClassNotFoundException | SQLException e) {
-            System.err.println("Database connection failed!");
+        } catch (ClassNotFoundException e) {
+
+            System.err.println("ERROR: MySQL JDBC Driver not found!");
             e.printStackTrace();
-            return null;
+
+        } catch (SQLException e) {
+
+            System.err.println("ERROR: Aiven MySQL connection failed!");
+            e.printStackTrace();
         }
+
+        return null;
     }
 }
