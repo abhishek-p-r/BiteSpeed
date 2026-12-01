@@ -847,6 +847,7 @@ body {
                         </p>
                         <div class="rcards">
                         <%
+application.log("HOMEPAGE DEBUG: Before restaurant DAO");
 List<Restaurant> dbRestaurants = null;
 
 try {
