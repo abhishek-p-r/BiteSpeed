@@ -846,7 +846,15 @@ body {
                           quality, speed, and exceptional taste.
                         </p>
                         <div class="rcards">
-                          <% List<Restaurant> dbRestaurants = new RestaurantDAOImpl().getAllRestaurants();
+                        <%
+List<Restaurant> dbRestaurants = null;
+
+try {
+    dbRestaurants = new RestaurantDAOImpl().getAllRestaurants();
+} catch (Exception e) {
+    application.log("ERROR: Failed to load homepage restaurants", e);
+}
+
                             if (dbRestaurants != null && !dbRestaurants.isEmpty()) {
                             for (Restaurant restaurant : dbRestaurants) {
                             String emoji = "🍽️";
@@ -941,8 +949,16 @@ body {
                           </button>
                         </div>
                         <div class="food-grid" id="food-grid">
-                          <% List<Menu> dbMenus = new MenuDAOImpl().getAllMenus();
-                            if (dbMenus != null && !dbMenus.isEmpty()) {
+                     <%
+    List<Menu> dbMenus = null;
+
+    try {
+        dbMenus = new MenuDAOImpl().getAllMenus();
+    } catch (Exception e) {
+        application.log("ERROR: Failed to load homepage menus", e);
+    }
+
+    if (dbMenus != null && !dbMenus.isEmpty()) {
                             for (Menu m : dbMenus) {
                             String cuisineCat = "indian"; // default: Indian
                           String itemNameLower = m.getItemName() == null
