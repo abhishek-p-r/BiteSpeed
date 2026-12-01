@@ -634,12 +634,11 @@ body {
                           </div>
                         </div>
                       </div>
-                      <div class="hero-visual">
-                        <div class="hero-visual-container">
-                    <div class="hero-visual-container">
-    <canvas id="hero-canvas"></canvas>
+          <div class="hero-visual">
+    <div class="hero-visual-container">
+        <canvas id="hero-canvas"></canvas>
+    </div>
 </div>
-                      </div>
                     </section>
 
                     <!-- MARQUEE -->
