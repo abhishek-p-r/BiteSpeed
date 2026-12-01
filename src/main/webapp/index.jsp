@@ -1522,11 +1522,11 @@ body {
                     <button class="scrtop" id="scrtop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
                       ↑
                     </button>
-                  <!-- Load Three.js first -->
+         <!-- Load Three.js -->
 <script src="<%=request.getContextPath()%>/js/three.min.js"></script>
 
-<!-- Load main application JavaScript after Three.js -->
-<script src="<%=request.getContextPath()%>/js/main.js" charset="UTF-8"></script>
-                  </body>
+<!-- Load main application JavaScript -->
+<script src="<%=request.getContextPath()%>/js/main.js"></script>
 
-                  </html>
+</body>
+</html>
