@@ -85,6 +85,35 @@ body {
                         margin: 0 auto;
                       }
 
+/* 3D Showcase canvas fix */
+.showcase-img-container {
+    position: relative;
+    width: 100%;
+    min-width: 280px;
+    min-height: 520px;
+    overflow: hidden;
+}
+
+#showcase-canvas {
+    display: block;
+    width: 100% !important;
+    height: 520px !important;
+}
+
+/* Hero 3D canvas */
+.hero-visual-container {
+    position: relative;
+    width: 100%;
+    min-height: 450px;
+    overflow: hidden;
+}
+
+#hero-canvas {
+    display: block;
+    width: 100% !important;
+    height: 450px !important;
+}
+
                       #showcase-canvas:active {
                         cursor: grabbing;
                       }
