@@ -41,8 +41,7 @@
                     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/style.css">
 
                     <!-- Three.js 3D Library -->
-                  <!-- Three.js 3D Library -->
-<script src="<%=request.getContextPath()%>/js/three.min.js"></script>
+<script src="<%=request.getContextPath()%>/js/main.js" charset="UTF-8"></script>
 
 <script>
     window.contextPath = "<%= request.getContextPath() %>";
