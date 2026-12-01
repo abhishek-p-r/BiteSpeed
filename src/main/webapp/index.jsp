@@ -636,9 +636,9 @@ body {
                       </div>
                       <div class="hero-visual">
                         <div class="hero-visual-container">
-                          <img id="hero-img" src="<%= request.getContextPath() %>/images/indian_thali.png"
-                            alt="Grand Thali" class="hero-food-img">
-                        </div>
+                    <div class="hero-visual-container">
+    <canvas id="hero-canvas"></canvas>
+</div>
                       </div>
                     </section>
 
@@ -700,10 +700,9 @@ body {
                             before!
                           </p>
                         </div>
-                        <div class="showcase-img-container">
-                          <img id="showcase-img" src="<%= request.getContextPath() %>/images/paneer_tikka.png"
-                            alt="Paneer Tikka" class="showcase-food-img">
-                        </div>
+                   <div class="showcase-img-container">
+    <canvas id="showcase-canvas"></canvas>
+</div>
                         <div class="showcase-controls">
                           <button class="sctrl active" onclick="setDish(0, this)">🍢 Paneer Tikka</button>
                           <button class="sctrl" onclick="setDish(1, this)">🍲 Dum Biryani</button>
