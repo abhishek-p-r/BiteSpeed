@@ -1141,12 +1141,18 @@ function createRamenSoupTexture() {
 
 window.addEventListener("scroll", () => {
 
-  document.getElementById("hdr").classList.toggle("scrolled", scrollY > 60);
+    const header = document.getElementById("hdr");
+    const scrollTopBtn = document.getElementById("scrtop");
 
-  document.getElementById("scrtop").classList.toggle("visible", scrollY > 500);
+    if (header) {
+        header.classList.toggle("scrolled", window.scrollY > 60);
+    }
+
+    if (scrollTopBtn) {
+        scrollTopBtn.classList.toggle("visible", window.scrollY > 500);
+    }
 
 });
-
 
 
 // ========= MARQUEE =========
