@@ -845,7 +845,30 @@ body {
                           Our community's highest-rated dining spots — chosen for outstanding
                           quality, speed, and exceptional taste.
                         </p>
-                        <div class="rcards">
+                  <div class="rcards">
+
+    <article class="rcard">
+        <div class="rcard-body">
+            <h3>Empire Restaurant</h3>
+            <p>North Indian Cuisine</p>
+        </div>
+    </article>
+
+    <article class="rcard">
+        <div class="rcard-body">
+            <h3>Udupi Garden</h3>
+            <p>South Indian Cuisine</p>
+        </div>
+    </article>
+
+    <article class="rcard">
+        <div class="rcard-body">
+            <h3>Pizza Hub</h3>
+            <p>Italian Cuisine</p>
+        </div>
+    </article>
+
+</div>
                         <%
 application.log("HOMEPAGE DEBUG: Before restaurant DAO");
 List<Restaurant> dbRestaurants = null;
