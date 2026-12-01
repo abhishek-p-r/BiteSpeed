@@ -41,16 +41,13 @@
                     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/style.css">
 
                     <!-- Three.js 3D Library -->
-                    <script src="<%=request.getContextPath()%>/js/three.min.js" charset="UTF-8"></script>
-                    <script>
-                      window.contextPath = "<%= request.getContextPath() %>";
-                      window.isUserLoggedIn = "<%= isUserLoggedIn %>" === "true";
-                    </script>
-
+                  <!-- Three.js 3D Library -->
 <script src="<%=request.getContextPath()%>/js/three.min.js"></script>
-<script src="<%=request.getContextPath()%>/js/GLTFLoader.js"></script>
-<script src="<%=request.getContextPath()%>/js/main.js"></script>
-                
+
+<script>
+    window.contextPath = "<%= request.getContextPath() %>";
+    window.isUserLoggedIn = "<%= isUserLoggedIn %>" === "true";
+</script>
 
                     <!-- Prevent Flash of Unstyled Content while loading -->
                     <style>
