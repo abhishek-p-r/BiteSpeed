@@ -1177,17 +1177,23 @@ const mItems = [
 
 const track = document.getElementById("mtrack");
 
-[...mItems, ...mItems].forEach((t) => {
+if (track) {
 
-  const d = document.createElement("div");
+    [...mItems, ...mItems].forEach((t) => {
 
-  d.className = "marquee-item";
+        const d = document.createElement("div");
 
-  d.innerHTML = `<span>✦</span>${t}`;
+        d.className = "marquee-item";
 
-  track.appendChild(d);
+        d.innerHTML = `<span>✦</span>${t}`;
 
-});
+        track.appendChild(d);
+
+    });
+
+} else {
+    console.warn("Marquee skipped: #mtrack element not found.");
+}
 
 
 
