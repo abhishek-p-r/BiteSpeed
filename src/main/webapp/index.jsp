@@ -47,6 +47,9 @@
                       window.isUserLoggedIn = "<%= isUserLoggedIn %>" === "true";
                     </script>
 
+<script src="<%=request.getContextPath()%>/js/three.min.js"></script>
+<script src="<%=request.getContextPath()%>/js/GLTFLoader.js"></script>
+<script src="<%=request.getContextPath()%>/js/main.js"></script>
                 
 
                     <!-- Prevent Flash of Unstyled Content while loading -->
