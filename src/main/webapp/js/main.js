@@ -1307,19 +1307,24 @@ const track = document.getElementById("mtrack");
 
 
 
-  function resize() {
+function resize() {
+    const parent = canvas.parentElement;
 
-    const w = canvas.parentElement.clientWidth,
+    const w = Math.max(parent.clientWidth, 280);
+    const h = Math.max(parent.clientHeight, 520);
 
-      h = 520;
+    renderer.setSize(w, h, false);
 
-    renderer.setSize(w, h);
+    canvas.style.width = "100%";
+    canvas.style.height = h + "px";
 
     camera.aspect = w / h;
-
     camera.updateProjectionMatrix();
+}
 
-  }
+resize();
+
+window.addEventListener("resize", resize);
 
   resize();
 
