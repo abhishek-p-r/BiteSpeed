@@ -385,10 +385,12 @@ public class DBConnection {
                     + "(owner_id, restaurant_name, description, cuisine_type, phone, email, address, city, state, pincode, opening_time, closing_time, image, rating, is_active) "
                     + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
                 Object[][] restaurants = {
-                    {0, "Empire Kitchen", "Royal Mughlai, wood-fired tandoor & aromatic Dum Biryani.", "North Indian, Biryani", "+91 8040112201", "empire@bitespeed.in", "80 Feet Rd, Indiranagar", "Bengaluru", "Karnataka", "560038", "09:00 AM", "11:30 PM", "empire.png", 4.8, true},
-                    {0, "Domino's Artisanal", "Neapolitan stone-baked pizzas & truffle garlic knots.", "Italian, Pizza", "+91 8040112202", "pizza@bitespeed.in", "Church Street, MG Road", "Bengaluru", "Karnataka", "560001", "10:00 AM", "11:59 PM", "dominos.jpg", 4.7, true},
-                    {0, "Chinese Wok Express", "Hand-pulled ramen bowls, crispy dim sum & wok classics.", "Asian, Chinese", "+91 8040112203", "wok@bitespeed.in", "12th Main, Koramangala", "Bengaluru", "Karnataka", "560034", "11:00 AM", "11:00 PM", "chinesewok.png", 4.6, true},
-                    {0, "Udupi Heritage", "Crisp golden dosas, filter coffee & South Indian thalis.", "South Indian, Vegetarian", "+91 8040112204", "udupi@bitespeed.in", "Jayanagar 4th Block", "Bengaluru", "Karnataka", "560011", "07:00 AM", "10:30 PM", "udupi.png", 4.9, true}
+                    {0, "Empire Restaurant", "Enjoy premium North Indian delicacies crafted by world-class culinary experts at Empire Restaurant.", "North Indian", "+91 8040112201", "empire@bitespeed.in", "80 Feet Rd, Indiranagar", "Bengaluru", "Karnataka", "560038", "09:00 AM", "11:30 PM", "empire.png", 4.5, true},
+                    {0, "Udupi Grand", "Enjoy premium South Indian delicacies crafted by world-class culinary experts at Udupi Grand.", "South Indian", "+91 8040112202", "udupi@bitespeed.in", "Jayanagar 4th Block", "Bengaluru", "Karnataka", "560011", "07:00 AM", "10:30 PM", "udupi.png", 4.5, true},
+                    {0, "Pizza Hub", "Neapolitan stone-baked pizzas, garlic knots & wood-fired Italian classics.", "Italian", "+91 8040112203", "pizzahub@bitespeed.in", "Church Street, MG Road", "Bengaluru", "Karnataka", "560001", "10:00 AM", "11:59 PM", "pizzahub.png", 4.6, true},
+                    {0, "Chinese Wok", "Hand-pulled ramen bowls, crispy dim sum & smoky wok specialties.", "Chinese", "+91 8040112204", "wok@bitespeed.in", "12th Main, Koramangala", "Bengaluru", "Karnataka", "560034", "11:00 AM", "11:00 PM", "chinesewok.png", 4.4, true},
+                    {0, "BBQ Nation", "Live-grill smoky barbecue platters, kebabs & festive buffets.", "Barbecue", "+91 8040112205", "bbq@bitespeed.in", "100 Feet Rd, Indiranagar", "Bengaluru", "Karnataka", "560038", "12:00 PM", "11:30 PM", "bbqnation.png", 4.8, true},
+                    {0, "Domino's Pizza", "Hot oven-fresh gourmet pizzas delivered in 30 minutes or less.", "Italian", "+91 8040112206", "dominos@bitespeed.in", "Brigade Road", "Bengaluru", "Karnataka", "560001", "10:00 AM", "11:59 PM", "dominos.jpg", 4.7, true}
                 };
                 int[] restIds = new int[restaurants.length];
                 try (PreparedStatement ps = con.prepareStatement(insertRest, Statement.RETURN_GENERATED_KEYS)) {
@@ -424,15 +426,18 @@ public class DBConnection {
                 }
                 if (menuCount == 0) {
                     Object[][] menus = {
-                        {restIds[0], "Royal Hyderabadi Dum Biryani", "Slow-cooked saffron basmati rice with tender spiced chicken & mint raita.", 349.0, "Main Course", "biryani.jpg"},
-                        {restIds[0], "Old Delhi Butter Chicken", "Charred tandoori chicken simmered in velvety makhani tomato gravy.", 389.0, "Main Course", "butter_chicken.png"},
-                        {restIds[0], "Smoked Paneer Tikka", "Char-grilled cottage cheese cubes glazed with Kashmiri spices.", 279.0, "Starters", "paneer_tikka.png"},
-                        {restIds[1], "Margherita Classica", "San Marzano tomato sauce, fior di latte mozzarella & sweet basil.", 329.0, "Pizza", "margherita_pizza.png"},
-                        {restIds[1], "Loaded Smokehouse Burger", "Double seared patty with cheddar, crispy bacon & caramelized onions.", 299.0, "Fast Food", "bacon_cheeseburger.png"},
-                        {restIds[2], "Tokyo Shoyu Ramen Bowl", "Rich slow-simmered broth, springy noodles, nori & soft-boiled egg.", 359.0, "Bowls", "ramen_bowl.png"},
-                        {restIds[2], "Crispy Waffle Fries", "Golden lattice-cut fries dusted with truffle herb seasoning.", 169.0, "Sides", "waffle_fries.png"},
-                        {restIds[3], "Mysore Masala Dosa", "Ghee-roasted crepe stuffed with spiced potato masala & coconut chutney.", 149.0, "Breakfast", "masala_dosa.png"},
-                        {restIds[3], "Warm Saffron Gulab Jamun", "Cardamom-infused milk dumplings soaked in rose sugar syrup.", 129.0, "Desserts", "gulab_jamun.png"}
+                        {restIds[0], "Mutton Biryani", "Authentic slow-cooked Dum Mutton Biryani with saffron basmati rice & raita.", 350.0, "Indian", "biryani.jpg"},
+                        {restIds[0], "Old Delhi Butter Chicken", "Charred tandoori chicken simmered in velvety makhani tomato gravy.", 380.0, "Indian", "butter_chicken.png"},
+                        {restIds[0], "Paneer Butter Masala", "Cottage cheese cubes simmered in rich creamy spiced tomato gravy.", 220.0, "Indian", "paneer_tikka.png"},
+                        {restIds[1], "Thatte Idle", "Signature plate-sized steamed South Indian rice cakes served with butter & chutneys.", 180.0, "South Indian", "1.jpg"},
+                        {restIds[1], "Idli Vada", "Soft fluffy idlis paired with crispy medu vada, sambar & coconut chutney.", 90.0, "South Indian", "masala_dosa.png"},
+                        {restIds[1], "Cold Coffee", "Chilled signature coffee blended with creamy milk and vanilla ice cream.", 120.0, "Beverages", "3.png"},
+                        {restIds[2], "Margherita Classica", "San Marzano tomato sauce, fior di latte mozzarella & sweet basil.", 329.0, "Italian", "margherita_pizza.png"},
+                        {restIds[2], "French Fries", "Crispy golden salted potato fries served with herbed dip.", 100.0, "Snacks", "waffle_fries.png"},
+                        {restIds[3], "Tokyo Shoyu Ramen Bowl", "Rich slow-simmered broth, springy noodles, nori & soft-boiled egg.", 359.0, "Chinese", "ramen_bowl.png"},
+                        {restIds[4], "Chicken Burger", "Juicy grilled chicken patty burger layered with cheddar & house sauce.", 180.0, "Snacks", "burger.jpg"},
+                        {restIds[4], "Warm Saffron Gulab Jamun", "Cardamom-infused milk dumplings soaked in rose sugar syrup.", 129.0, "Desserts", "gulab_jamun.png"},
+                        {restIds[5], "Farmhouse Artisan Pizza", "Loaded wood-fired crust topped with mozzarella, peppers & mushrooms.", 399.0, "Italian", "pizza.jpg"}
                     };
                     String insertMenu = "INSERT INTO menu (restaurant_id, item_name, description, price, is_available, category, image_path) VALUES (?, ?, ?, ?, true, ?, ?)";
                     String insertMenuItems = "INSERT INTO menu_items (restaurant_id, item_name, description, price, is_available, category, image, image_path) VALUES (?, ?, ?, ?, true, ?, ?, ?)";

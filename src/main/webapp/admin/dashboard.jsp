@@ -55,8 +55,12 @@
     }
 
     boolean needScopePrompt = false;
+    if (session.getAttribute("scopeConfirmed") == null && (assignedRestaurantId == null || assignedRestaurantId == 0)) {
+        needScopePrompt = true;
+    }
     if (request.getParameter("scope_updated") != null) {
         session.setAttribute("scopeConfirmed", Boolean.TRUE);
+        needScopePrompt = false;
     }
 
     String pageTitle = isSuperAdmin ? "Website Creator Master Deck" : "Restaurant Owner Portal";
