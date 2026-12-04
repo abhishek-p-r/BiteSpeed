@@ -40,9 +40,6 @@
                     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/auth.css">
                     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/style.css">
 
-             <!-- Three.js 3D Library -->
-<script src="<%=request.getContextPath()%>/js/three.min.js"></script>
-
 <script>
     window.contextPath = "<%= request.getContextPath() %>";
     window.isUserLoggedIn = "<%= isUserLoggedIn %>" === "true";
@@ -59,12 +56,28 @@ body {
     display: none !important;
 }
                       /* Hero 3D Canvas */
-                      #hero-canvas {
+                      .hero-visual {
                         width: 100%;
-                        max-width: 480px;
-                        height: 300px;
+                        max-width: 540px;
+                        flex: 1 1 460px;
+                      }
+
+                      .hero-visual-container {
+                        position: relative;
+                        width: 100%;
+                        height: 450px;
+                        min-height: 450px;
+                        overflow: hidden;
+                        border-radius: 20px;
+                      }
+
+                      #hero-canvas {
                         display: block;
-                        border-radius: 12px;
+                        width: 100% !important;
+                        height: 100% !important;
+                        max-width: none !important;
+                        border-radius: 20px;
+                        border: 1px solid rgba(212, 168, 83, 0.18);
                         cursor: grab;
                         margin: 0 auto;
                       }
@@ -73,45 +86,28 @@ body {
                         cursor: grabbing;
                       }
 
-                      /* Showcase 3D Canvas */
-                      #showcase-canvas {
+                      /* 3D Showcase canvas fix */
+                      .showcase-img-container {
+                        position: relative;
                         width: 100%;
-                        max-width: 480px;
-                        height: 300px;
+                        max-width: 780px;
+                        min-width: 280px;
+                        height: 500px;
+                        min-height: 500px;
+                        margin: 0 auto 2rem;
+                        overflow: hidden;
+                        border-radius: 20px;
+                      }
+
+                      #showcase-canvas {
                         display: block;
-                        border-radius: 12px;
+                        width: 100% !important;
+                        height: 100% !important;
+                        max-width: none !important;
+                        border-radius: 20px;
                         cursor: grab;
                         margin: 0 auto;
                       }
-
-/* 3D Showcase canvas fix */
-.showcase-img-container {
-    position: relative;
-    width: 100%;
-    min-width: 280px;
-    min-height: 520px;
-    overflow: hidden;
-}
-
-#showcase-canvas {
-    display: block;
-    width: 100% !important;
-    height: 520px !important;
-}
-
-/* Hero 3D canvas */
-.hero-visual-container {
-    position: relative;
-    width: 100%;
-    min-height: 450px;
-    overflow: hidden;
-}
-
-#hero-canvas {
-    display: block;
-    width: 100% !important;
-    height: 450px !important;
-}
 
                       #showcase-canvas:active {
                         cursor: grabbing;
@@ -128,10 +124,10 @@ body {
                         pointer-events: none !important;
                       }
 
-                      /* Maze Game Canvas - must have explicit height for WebGL init */
+                      /* Maze Game Canvas - fills responsive wrapper height */
                       #maze-canvas {
                         width: 100%;
-                        height: 480px;
+                        height: 100%;
                         display: block;
                         border-radius: 10px;
                       }
@@ -879,7 +875,9 @@ try {
     application.log("ERROR: Failed to load homepage restaurants", e);
 }
 
-                            if (dbRestaurants != null && !dbRestaurants.isEmpty()) {
+                            if (dbRestaurants != null && !dbRestaurants.isEmpty()) { %>
+                            <div class="rcards">
+                            <%
                             for (Restaurant restaurant : dbRestaurants) {
                             String emoji = "🍽️";
                           String ctype = restaurant.getCuisineType() == null
@@ -940,10 +938,11 @@ try {
                                 </div>
                               </div>
                             </article>
-                            <% } } else { %>
+                            <% } %>
+                            </div>
+                            <% } else { %>
                               <h3>No active restaurant hubs detected in database coordinates.</h3>
                               <% } %>
-                        </div>
                       </div>
                     </section>
 

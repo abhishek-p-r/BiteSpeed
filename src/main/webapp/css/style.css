@@ -4569,14 +4569,15 @@ body.no-banner header {
 
 .showcase-img-container {
   width: 100%;
-  max-width: 440px;
-  height: 400px;
+  max-width: 780px;
+  height: 500px;
   margin: 0 auto 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
+  border-radius: 20px;
 }
 
 .showcase-food-img {

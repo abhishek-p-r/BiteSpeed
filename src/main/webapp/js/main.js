@@ -2,15 +2,25 @@
 
 window.themeChangeListeners = [];
 
-// Dynamic Normal Map Generator for 3D textures
+// Resolve static asset URLs cleanly for both root (Render) and context-path deployments
+function resolveAssetUrl(relPath) {
+  const rawCtx = (typeof window.contextPath === "string") ? window.contextPath.trim() : "";
+  const base = rawCtx === "/" ? "" : rawCtx.replace(/\/+$/, "");
+  const cleanRel = relPath.startsWith("/") ? relPath : ("/" + relPath);
+  return base + cleanRel;
+}
+
+// Dynamic Normal Map Generator for 3D textures (downsampled for fast main-thread execution)
 function generateNormalMap(image, strength = 1.5) {
+  const maxDim = 256;
+  const scale = Math.min(1, maxDim / Math.max(image.width || maxDim, image.height || maxDim));
+  const w = Math.max(1, Math.round((image.width || maxDim) * scale));
+  const h = Math.max(1, Math.round((image.height || maxDim) * scale));
   const canvas = document.createElement("canvas");
-  const w = image.width;
-  const h = image.height;
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext("2d");
-  ctx.drawImage(image, 0, 0);
+  ctx.drawImage(image, 0, 0, w, h);
 
   let imgData;
   try {
@@ -1295,23 +1305,30 @@ if (track) {
 
   if (!canvas || !window.THREE) return;
 
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+    });
+  } catch (err) {
+    console.warn("Hero WebGL init failed, falling back to static image:", err);
+    if (canvas.parentElement) {
+      canvas.parentElement.innerHTML = `<img src="${resolveAssetUrl('/images/indian_thali.png')}" alt="Indian Thali" class="hero-food-img" style="border-radius:20px;">`;
+    }
+    return;
+  }
+
   const scene = new THREE.Scene();
 
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
 
-  camera.position.set(0, 1.5, 4);
-
-  const renderer = new THREE.WebGLRenderer({
-
-    canvas,
-
-    alpha: true,
-
-    antialias: true,
-
-  });
+  camera.position.set(0, 2.3, 4.4);
+  camera.lookAt(0, 0.05, 0);
 
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
 
   renderer.shadowMap.enabled = true;
 
@@ -1321,14 +1338,10 @@ if (track) {
 
 function resize() {
     const parent = canvas.parentElement;
-
-    const w = Math.max(parent.clientWidth, 280);
-    const h = Math.max(parent.clientHeight, 520);
+    const w = Math.max(parent ? parent.clientWidth : canvas.clientWidth, 280);
+    const h = Math.max(parent ? parent.clientHeight : canvas.clientHeight, 360);
 
     renderer.setSize(w, h, false);
-
-    canvas.style.width = "100%";
-    canvas.style.height = h + "px";
 
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -1337,20 +1350,20 @@ function resize() {
 resize();
 
 window.addEventListener("resize", resize);
-
-  resize();
-
-  window.addEventListener("resize", resize);
+window.addEventListener("load", resize);
+if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+    new ResizeObserver(resize).observe(canvas.parentElement);
+}
 
 
 
   // Lighting
 
-  const amb = new THREE.AmbientLight(0xfff8e7, 0.8);
+  const amb = new THREE.AmbientLight(0xfff8e7, 0.65);
 
   scene.add(amb);
 
-  const dir = new THREE.DirectionalLight(0xffd580, 2);
+  const dir = new THREE.DirectionalLight(0xffdf9a, 1.15);
 
   dir.position.set(3, 5, 3);
 
@@ -1358,13 +1371,13 @@ window.addEventListener("resize", resize);
 
   scene.add(dir);
 
-  const fill = new THREE.PointLight(0xff6b35, 0.6, 10);
+  const fill = new THREE.PointLight(0xff6b35, 0.45, 10);
 
   fill.position.set(-3, 2, 2);
 
   scene.add(fill);
 
-  const rim = new THREE.PointLight(0xd4a853, 0.4, 8);
+  const rim = new THREE.PointLight(0xd4a853, 0.35, 8);
 
   rim.position.set(0, -2, -3);
 
@@ -1382,7 +1395,6 @@ window.addEventListener("resize", resize);
 
   // Large Silver Thali Plate (Lathe base + Sphere dome food overlay)
   const loader = new THREE.TextureLoader();
-  const ctxPath = window.contextPath || "";
 
   // Beautiful Revolved metallic plate base
   const points = [];
@@ -1394,9 +1406,10 @@ window.addEventListener("resize", resize);
   points.push(new THREE.Vector2(0, -0.02));
   const thaliPlateGeo = new THREE.LatheGeometry(points, 64);
   const thaliPlateMat = new THREE.MeshStandardMaterial({
-    color: 0xdddddd,
-    metalness: 0.9,
-    roughness: 0.12
+    color: 0xc8ccd4,
+    metalness: 0.72,
+    roughness: 0.25,
+    side: THREE.DoubleSide
   });
   const thaliPlate = new THREE.Mesh(thaliPlateGeo, thaliPlateMat);
   thaliPlate.castShadow = true;
@@ -1420,26 +1433,33 @@ window.addEventListener("resize", resize);
   uvAttr.needsUpdate = true;
 
   const thaliFoodMat = new THREE.MeshStandardMaterial({
-    transparent: true,
-    roughness: 0.6,
-    metalness: 0.1
+    color: 0xffffff,
+    transparent: false,
+    roughness: 0.55,
+    metalness: 0.05
   });
 
-  const thaliTexture = loader.load(ctxPath + "/images/indian_thali.png", (tex) => {
-    thaliFoodMat.map = tex;
-    const normalCanvas = generateNormalMap(tex.image, 2.0);
-    if (normalCanvas) {
-      const normalTex = new THREE.CanvasTexture(normalCanvas);
-      normalTex.wrapS = THREE.RepeatWrapping;
-      normalTex.wrapT = THREE.RepeatWrapping;
-      thaliFoodMat.normalMap = normalTex;
-      thaliFoodMat.normalScale.set(1.2, 1.2);
-    }
-    thaliFoodMat.needsUpdate = true;
-  });
+  loader.load(
+    resolveAssetUrl("/images/indian_thali.png"),
+    (tex) => {
+      tex.encoding = THREE.sRGBEncoding;
+      thaliFoodMat.map = tex;
+      const normalCanvas = generateNormalMap(tex.image, 1.5);
+      if (normalCanvas) {
+        const normalTex = new THREE.CanvasTexture(normalCanvas);
+        normalTex.wrapS = THREE.RepeatWrapping;
+        normalTex.wrapT = THREE.RepeatWrapping;
+        thaliFoodMat.normalMap = normalTex;
+        thaliFoodMat.normalScale.set(0.8, 0.8);
+      }
+      thaliFoodMat.needsUpdate = true;
+    },
+    undefined,
+    (err) => console.warn("Hero texture failed to load:", err)
+  );
 
   const thaliFood = new THREE.Mesh(thaliFoodGeo, thaliFoodMat);
-  thaliFood.position.y = -0.02; // Sits inside the well of the thali
+  thaliFood.position.y = -1.07; // Base rim of spherical cap sits inside the well of the thali
   thaliFood.receiveShadow = true;
   thaliFood.castShadow = true;
   group.add(thaliFood);
@@ -1510,7 +1530,7 @@ window.addEventListener("resize", resize);
 
   const tableM = new THREE.MeshStandardMaterial({
 
-    color: 0x111111,
+    color: 0x05070c,
 
     roughness: 0.95,
 
@@ -1518,7 +1538,7 @@ window.addEventListener("resize", resize);
 
   const table = new THREE.Mesh(tableG, tableM);
 
-  table.position.y = -0.15;
+  table.position.y = -1.15;
 
   table.receiveShadow = true;
 
@@ -1646,23 +1666,31 @@ window.addEventListener("resize", resize);
 
   if (!canvas || !window.THREE) return;
 
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+    });
+  } catch (err) {
+    console.warn("Showcase WebGL init failed, falling back to static image:", err);
+    if (canvas.parentElement) {
+      canvas.parentElement.innerHTML = `<img src="${resolveAssetUrl('/images/paneer_tikka.png')}" alt="3D Dish Showcase" class="showcase-food-img active" style="border-radius:20px;">`;
+    }
+    return;
+  }
+
   const scene = new THREE.Scene();
 
-  const camera = new THREE.PerspectiveCamera(50, canvas.clientWidth / 520, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
 
-  camera.position.set(0, 2, 5);
-
-  const renderer = new THREE.WebGLRenderer({
-
-    canvas,
-
-    alpha: true,
-
-    antialias: true,
-
-  });
+  const lookTarget = new THREE.Vector3(0, 0.05, 0);
+  camera.position.set(0, 2.5, 4.8);
+  camera.lookAt(lookTarget);
 
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
 
   renderer.shadowMap.enabled = true;
 
@@ -1671,10 +1699,11 @@ window.addEventListener("resize", resize);
 
 
   function resize() {
+    const parent = canvas.parentElement;
+    const w = Math.max(parent ? parent.clientWidth : canvas.clientWidth, 280);
+    const h = Math.max(parent ? parent.clientHeight : canvas.clientHeight, 400);
 
-    const w = canvas.parentElement.clientWidth, h = 520;
-
-    renderer.setSize(w, h);
+    renderer.setSize(w, h, false);
 
     camera.aspect = w / h;
 
@@ -1685,12 +1714,16 @@ window.addEventListener("resize", resize);
   resize();
 
   window.addEventListener("resize", resize);
+  window.addEventListener("load", resize);
+  if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+    new ResizeObserver(resize).observe(canvas.parentElement);
+  }
 
 
 
-  scene.add(new THREE.AmbientLight(0xfff5e0, 1));
+  scene.add(new THREE.AmbientLight(0xfff5e0, 0.7));
 
-  const d1 = new THREE.DirectionalLight(0xffd580, 2.5);
+  const d1 = new THREE.DirectionalLight(0xffdf9a, 1.2);
 
   d1.position.set(4, 6, 4);
 
@@ -1698,13 +1731,13 @@ window.addEventListener("resize", resize);
 
   scene.add(d1);
 
-  const d2 = new THREE.PointLight(0xff6b35, 0.8, 12);
+  const d2 = new THREE.PointLight(0xff6b35, 0.5, 12);
 
   d2.position.set(-4, 3, 2);
 
   scene.add(d2);
 
-  const d3 = new THREE.PointLight(0x4fc3f7, 0.4, 10);
+  const d3 = new THREE.PointLight(0x4fc3f7, 0.35, 10);
 
   d3.position.set(0, 3, -5);
 
@@ -1714,7 +1747,7 @@ window.addEventListener("resize", resize);
 
   // Floating platform
 
-  const platG = new THREE.CylinderGeometry(2.5, 2.3, 0.15, 64);
+  const platG = new THREE.CylinderGeometry(2.3, 2.1, 0.14, 64);
 
   const platM = new THREE.MeshStandardMaterial({
 
@@ -1730,11 +1763,11 @@ window.addEventListener("resize", resize);
 
   plat.receiveShadow = true;
 
-  plat.position.y = -0.5;
+  plat.position.y = -0.95;
 
   scene.add(plat);
 
-  const ringG = new THREE.TorusGeometry(2.5, 0.04, 12, 64);
+  const ringG = new THREE.TorusGeometry(2.3, 0.04, 12, 64);
 
   const ringM = new THREE.MeshStandardMaterial({
 
@@ -1754,7 +1787,7 @@ window.addEventListener("resize", resize);
 
   ringM2.rotation.x = Math.PI / 2;
 
-  ringM2.position.y = -0.42;
+  ringM2.position.y = -0.87;
 
   scene.add(ringM2);
 
@@ -1765,13 +1798,19 @@ window.addEventListener("resize", resize);
   scene.add(dishGroup);
 
   let currentMeshes = [];
+  let buildToken = 0;
 
   function clearDish() {
-
-    currentMeshes.forEach((m) => dishGroup.remove(m));
-
+    currentMeshes.forEach((m) => {
+      dishGroup.remove(m);
+      if (m.geometry) m.geometry.dispose();
+      if (m.material) {
+        if (m.material.map) m.material.map.dispose();
+        if (m.material.normalMap) m.material.normalMap.dispose();
+        m.material.dispose();
+      }
+    });
     currentMeshes = [];
-
   }
 
   function addMesh(geo, mat, pos = [0, 0, 0], rot = [0, 0, 0]) {
@@ -1798,7 +1837,7 @@ window.addEventListener("resize", resize);
 
   function createPhotoDish(path) {
     const loader = new THREE.TextureLoader();
-    const ctxPath = window.contextPath || "";
+    const myToken = buildToken;
 
     // Solid white/ceramic plate base using LatheGeometry for authentic plate rim & depth
     const points = [];
@@ -1811,15 +1850,16 @@ window.addEventListener("resize", resize);
     const plateGeo = new THREE.LatheGeometry(points, 64);
 
     const plateMat = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      metalness: 0.15,
-      roughness: 0.12
+      color: 0xe6dfd3,
+      metalness: 0.08,
+      roughness: 0.35,
+      side: THREE.DoubleSide
     });
 
     const plateMesh = new THREE.Mesh(plateGeo, plateMat);
     plateMesh.castShadow = true;
     plateMesh.receiveShadow = true;
-    plateMesh.position.y = 0.1;
+    plateMesh.position.y = -0.05;
     dishGroup.add(plateMesh);
     currentMeshes.push(plateMesh);
 
@@ -1840,26 +1880,37 @@ window.addEventListener("resize", resize);
     uvAttr.needsUpdate = true;
 
     const foodMat = new THREE.MeshStandardMaterial({
-      transparent: true,
-      roughness: 0.65,
+      color: 0xffffff,
+      transparent: false,
+      roughness: 0.55,
       metalness: 0.05
     });
 
-    const texture = loader.load(ctxPath + path, (tex) => {
-      foodMat.map = tex;
-      const normalCanvas = generateNormalMap(tex.image, 2.0);
-      if (normalCanvas) {
-        const normalTex = new THREE.CanvasTexture(normalCanvas);
-        normalTex.wrapS = THREE.RepeatWrapping;
-        normalTex.wrapT = THREE.RepeatWrapping;
-        foodMat.normalMap = normalTex;
-        foodMat.normalScale.set(1.2, 1.2);
-      }
-      foodMat.needsUpdate = true;
-    });
+    loader.load(
+      resolveAssetUrl(path),
+      (tex) => {
+        if (myToken !== buildToken) {
+          tex.dispose();
+          return;
+        }
+        tex.encoding = THREE.sRGBEncoding;
+        foodMat.map = tex;
+        const normalCanvas = generateNormalMap(tex.image, 1.5);
+        if (normalCanvas) {
+          const normalTex = new THREE.CanvasTexture(normalCanvas);
+          normalTex.wrapS = THREE.RepeatWrapping;
+          normalTex.wrapT = THREE.RepeatWrapping;
+          foodMat.normalMap = normalTex;
+          foodMat.normalScale.set(0.8, 0.8);
+        }
+        foodMat.needsUpdate = true;
+      },
+      undefined,
+      (err) => console.warn("Showcase texture failed to load:", path, err)
+    );
 
     const foodMesh = new THREE.Mesh(foodGeo, foodMat);
-    foodMesh.position.set(0, 0.12, 0); // Sits inside the ceramic plate well
+    foodMesh.position.set(0, -0.88, 0); // Base rim of spherical cap rests inside the ceramic plate well
     foodMesh.castShadow = true;
     foodMesh.receiveShadow = true;
     dishGroup.add(foodMesh);
@@ -1886,11 +1937,9 @@ window.addEventListener("resize", resize);
   let activeDish = 0;
 
   function buildDish(i) {
-
+    buildToken++;
     clearDish();
-
     dishes[i]();
-
   }
 
   buildDish(0);
@@ -1907,11 +1956,11 @@ window.addEventListener("resize", resize);
 
       .forEach((b) => b.classList.remove("active"));
 
-    btn.classList.add("active");
+    if (btn) btn.classList.add("active");
 
     targetRY2 = 0;
 
-    targetRX2 = 0.5;
+    targetRX2 = 0.35;
 
   };
 
@@ -1923,15 +1972,15 @@ window.addEventListener("resize", resize);
 
     ly2 = 0,
 
-    rotX2 = 0.5,
+    rotX2 = 0.35,
 
     rotY2 = 0,
 
-    targetRX2 = 0.5,
+    targetRX2 = 0.35,
 
     targetRY2 = 0,
 
-    zoom2 = 5;
+    zoom2 = 4.8;
 
   canvas.addEventListener("mousedown", (e) => {
 
@@ -1965,7 +2014,7 @@ window.addEventListener("resize", resize);
 
     targetRX2 += (e.clientY - ly2) * 0.006;
 
-    targetRX2 = Math.max(-0.8, Math.min(0.8, targetRX2));
+    targetRX2 = Math.max(-0.6, Math.min(0.8, targetRX2));
 
     lx2 = e.clientX;
 
@@ -1995,15 +2044,17 @@ window.addEventListener("resize", resize);
 
   canvas.addEventListener("wheel", (e) => {
 
+    e.preventDefault();
     zoom2 = Math.max(3, Math.min(8, zoom2 + e.deltaY * 0.005));
 
-  });
+  }, { passive: false });
 
   canvas.addEventListener("dblclick", () => {
 
-    targetRX2 = 0;
+    targetRX2 = 0.35;
 
     targetRY2 = 0;
+    zoom2 = 4.8;
 
   });
 
@@ -2021,9 +2072,10 @@ window.addEventListener("resize", resize);
 
     dishGroup.rotation.y = rotY2 + t2 * 0.25;
 
-    dishGroup.position.y = Math.sin(t2 * 0.8) * 0.06;
+    dishGroup.position.y = 0.05 + Math.sin(t2 * 0.8) * 0.05;
 
     camera.position.z += (zoom2 - camera.position.z) * 0.05;
+    camera.lookAt(lookTarget);
 
     plat.rotation.y = -t2 * 0.15;
 
@@ -2793,6 +2845,9 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
   let activeControls = { up: false, down: false, left: false, right: false };
 
   let beamCylinder, beamActive = false, beamProgress = 0, deliveryFoodItem;
+  let lastCrashTime = 0;
+  let overlayTimer = null;
+  let drinkInterval = null;
 
 
 
@@ -2809,6 +2864,36 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
   let collectibles = [];
 
   let pizzaTex, burgerTex, sushiTex;
+
+  function loadCircularTokenTexture(relPath) {
+    const tex = new THREE.Texture();
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function () {
+      const size = 128;
+      const c = document.createElement("canvas");
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext("2d");
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2 - 4, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.save();
+      ctx.clip();
+      ctx.drawImage(img, 4, 4, size - 8, size - 8);
+      ctx.restore();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#d4a853";
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2 - 4, 0, Math.PI * 2);
+      ctx.stroke();
+      tex.image = c;
+      tex.encoding = THREE.sRGBEncoding;
+      tex.needsUpdate = true;
+    };
+    img.src = resolveAssetUrl(relPath);
+    return tex;
+  }
 
 
 
@@ -2943,11 +3028,18 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
 
     camera.position.set(0, 15, 20);
 
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    } catch (err) {
+      console.warn("Maze WebGL init failed:", err);
+      showGameToast("⚠️ 3D WebGL is unavailable in this browser.");
+      return;
+    }
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
 
-    renderer.setSize(parentW, parentH);
+    renderer.setSize(parentW, parentH, false);
 
     renderer.shadowMap.enabled = true;
 
@@ -2983,17 +3075,13 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
 
 
 
-    // Load food sprites textures
+    // Load food sprites textures as clean circular tokens
 
-    const textureLoader = new THREE.TextureLoader();
+    pizzaTex = loadCircularTokenTexture("/images/margherita_pizza.png");
 
-    const ctxPath = window.contextPath || "";
+    burgerTex = loadCircularTokenTexture("/images/bacon_cheeseburger.png");
 
-    pizzaTex = textureLoader.load(ctxPath + "/images/margherita_pizza.png");
-
-    burgerTex = textureLoader.load(ctxPath + "/images/bacon_cheeseburger.png");
-
-    sushiTex = textureLoader.load(ctxPath + "/images/sushi_platter.png");
+    sushiTex = loadCircularTokenTexture("/images/sushi_platter.png");
 
 
 
@@ -3015,7 +3103,7 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
 
       const h = (canvas.parentElement && canvas.parentElement.clientHeight > 0) ? canvas.parentElement.clientHeight : 480;
 
-      renderer.setSize(w, h);
+      renderer.setSize(w, h, false);
 
       camera.aspect = w / h;
 
@@ -3028,6 +3116,9 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
     window.addEventListener("resize", resizeMazeCanvas);
     window.addEventListener("DOMContentLoaded", resizeMazeCanvas);
     window.addEventListener("load", resizeMazeCanvas);
+    if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+      new ResizeObserver(resizeMazeCanvas).observe(canvas.parentElement);
+    }
     window.resizeMazeCanvas = resizeMazeCanvas;
 
 
@@ -3562,6 +3653,11 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
 
   // --- GAME INTERACTION CONTROLS ---
 
+  function resetMazeInputs() {
+    Object.keys(keys).forEach((k) => { keys[k] = false; });
+    Object.keys(activeControls).forEach((k) => { activeControls[k] = false; });
+  }
+
   window.startMazeGame = function () {
     if (!renderer || !drone) {
       init();
@@ -3569,32 +3665,36 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
     if (!drone) return;
 
     if (window.resizeMazeCanvas) window.resizeMazeCanvas();
+    if (overlayTimer) { clearTimeout(overlayTimer); overlayTimer = null; }
+    if (drinkInterval) { clearInterval(drinkInterval); drinkInterval = null; }
 
+    document.getElementById("maze-win-screen").style.display = "none";
     document.getElementById("maze-start-screen").style.display = "none";
 
-    document.getElementById("maze-overlay").style.opacity = 0;
-
-    setTimeout(() => {
-
-      document.getElementById("maze-overlay").style.pointerEvents = "none";
-
-    }, 500);
+    const overlay = document.getElementById("maze-overlay");
+    overlay.style.opacity = 0;
+    overlay.style.pointerEvents = "none";
 
 
 
     // Reset variables
 
+    resetMazeInputs();
+
     drone.position.set(-12, 0.4, -12);
 
     drone.rotation.set(0, 0, 0);
 
-    camera.position.set(-12, 10, -6);
+    camera.position.set(-12, 7.0, -17.0);
+    camera.lookAt(drone.position.clone().add(new THREE.Vector3(0, 0.2, 0)));
 
     velocity = 0;
 
     battery = 100;
 
     signal = 100;
+
+    lastCrashTime = 0;
 
     beamActive = false;
 
@@ -3653,8 +3753,14 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
 
 
   function triggerCrash() {
+    const now = performance.now();
+    if (now - lastCrashTime < 800) {
+      velocity = -velocity * 0.35;
+      return;
+    }
+    lastCrashTime = now;
 
-    signal -= 20;
+    signal = Math.max(0, signal - 20);
 
     velocity = -velocity * 0.5; // Bounce back
 
@@ -3728,6 +3834,10 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
 
   window.addEventListener("keydown", (e) => {
 
+    if (gameActive && (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === " ")) {
+      e.preventDefault();
+    }
+
     if (e.key in keys) keys[e.key] = true;
 
     const lowKey = e.key.toLowerCase();
@@ -3745,6 +3855,8 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
     if (lowKey in keys) keys[lowKey] = false;
 
   });
+
+  window.addEventListener("blur", resetMazeInputs);
 
 
 
@@ -3874,28 +3986,36 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
 
 
 
-      // Predicted next position
+      // Predicted next position with smooth wall sliding
 
       const dirX = Math.sin(drone.rotation.y);
 
       const dirZ = Math.cos(drone.rotation.y);
 
+      const stepX = dirX * velocity * cellSize;
+      const stepZ = dirZ * velocity * cellSize;
+
       const nextPos = drone.position.clone();
-
-      nextPos.x += dirX * velocity * cellSize;
-
-      nextPos.z += dirZ * velocity * cellSize;
-
-
+      nextPos.x += stepX;
+      nextPos.z += stepZ;
 
       if (!checkCollision(nextPos)) {
 
         drone.position.copy(nextPos);
 
       } else {
+        const slideX = drone.position.clone();
+        slideX.x += stepX;
+        const slideZ = drone.position.clone();
+        slideZ.z += stepZ;
 
-        triggerCrash();
-
+        if (Math.abs(stepX) > 0.0001 && !checkCollision(slideX)) {
+          drone.position.copy(slideX);
+        } else if (Math.abs(stepZ) > 0.0001 && !checkCollision(slideZ)) {
+          drone.position.copy(slideZ);
+        } else {
+          triggerCrash();
+        }
       }
 
 
@@ -4088,7 +4208,8 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
 
         let drinkProgress = 0;
 
-        const drinkInterval = setInterval(() => {
+        if (drinkInterval) clearInterval(drinkInterval);
+        drinkInterval = setInterval(() => {
 
           drinkProgress += 0.04;
 
@@ -4526,7 +4647,7 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
 
     }
 
-    renderer.setSize(w, h);
+    renderer.setSize(w, h, false);
 
     camera.aspect = w / h;
 
