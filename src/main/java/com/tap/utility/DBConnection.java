@@ -24,9 +24,6 @@ public class DBConnection {
 
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            if (DriverManager.getLoginTimeout() == 0) {
-                DriverManager.setLoginTimeout(5);
-            }
 
             Connection con = DriverManager.getConnection(
                 URL,

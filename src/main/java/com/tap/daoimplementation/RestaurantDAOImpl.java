@@ -168,22 +168,24 @@ public class RestaurantDAOImpl implements RestaurantDAO {
         List<Restaurant> list = new ArrayList<>();
 
 
-        try(Connection con = DBConnection.getConnection();
-            Statement stmt = con.createStatement();
-            ResultSet rs = stmt.executeQuery(GET_ALL_RESTAURANTS)) {
+        try(Connection con = DBConnection.getConnection()) {
+            if (con == null) {
+                return list;
+            }
+            try (Statement stmt = con.createStatement();
+                 ResultSet rs = stmt.executeQuery(GET_ALL_RESTAURANTS)) {
 
-
-            while(rs.next()) {
-
-                list.add(extractRestaurant(rs));
-
+                while(rs.next()) {
+                    list.add(extractRestaurant(rs));
+                }
             }
 
-
         }catch(Exception e){
-
-            e.printStackTrace();
-
+            if (e instanceof java.sql.SQLException && ((java.sql.SQLException) e).getErrorCode() == 1146) {
+                System.err.println("WARN: " + e.getMessage());
+            } else {
+                e.printStackTrace();
+            }
         }
 
 

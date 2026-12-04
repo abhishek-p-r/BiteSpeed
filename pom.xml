@@ -62,16 +62,6 @@
 
     <build>
         <finalName>BiteSpeed</finalName>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-war-plugin</artifactId>
-                <version>3.4.0</version>
-                <configuration>
-                    <warSourceExcludes>WEB-INF/classes/**,WEB-INF/lib/**</warSourceExcludes>
-                </configuration>
-            </plugin>
-        </plugins>
     </build>
 
 </project>

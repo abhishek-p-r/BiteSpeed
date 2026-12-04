@@ -272,16 +272,18 @@ public class MenuDAOImpl implements MenuDAO {
             "SELECT * FROM menu_item"
         };
 
-        for (String sql : queries) {
-            try (Connection con = DBConnection.getConnection();
-                 Statement st = con.createStatement();
-                 ResultSet rs = st.executeQuery(sql)) {
-                while (rs.next()) {
-                    list.add(extractMenu(rs));
-                }
-                if (!list.isEmpty()) return list;
-            } catch (Exception ignored) {}
-        }
+        try (Connection con = DBConnection.getConnection()) {
+            if (con == null) return list;
+            for (String sql : queries) {
+                try (Statement st = con.createStatement();
+                     ResultSet rs = st.executeQuery(sql)) {
+                    while (rs.next()) {
+                        list.add(extractMenu(rs));
+                    }
+                    return list;
+                } catch (Exception ignored) {}
+            }
+        } catch (Exception ignored) {}
         return list;
     }
 
