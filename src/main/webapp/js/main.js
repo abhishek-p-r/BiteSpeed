@@ -1312,11 +1312,9 @@ if (track) {
       alpha: true,
       antialias: true,
     });
+    if (canvas.parentElement) canvas.parentElement.classList.add("three-ready");
   } catch (err) {
-    console.warn("Hero WebGL init failed, falling back to static image:", err);
-    if (canvas.parentElement) {
-      canvas.parentElement.innerHTML = `<img src="${resolveAssetUrl('/images/indian_thali.png')}" alt="Indian Thali" class="hero-food-img" style="border-radius:20px;">`;
-    }
+    console.warn("Hero WebGL init failed, keeping floating 3D-style fallback:", err);
     return;
   }
 
@@ -1673,11 +1671,9 @@ if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
       alpha: true,
       antialias: true,
     });
+    if (canvas.parentElement) canvas.parentElement.classList.add("three-ready");
   } catch (err) {
-    console.warn("Showcase WebGL init failed, falling back to static image:", err);
-    if (canvas.parentElement) {
-      canvas.parentElement.innerHTML = `<img src="${resolveAssetUrl('/images/paneer_tikka.png')}" alt="3D Dish Showcase" class="showcase-food-img active" style="border-radius:20px;">`;
-    }
+    console.warn("Showcase WebGL init failed, keeping floating 3D-style fallback:", err);
     return;
   }
 
@@ -1949,6 +1945,11 @@ if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
     activeDish = i;
 
     buildDish(i);
+
+    const fallbackImg = document.getElementById("showcase-fallback-img");
+    if (fallbackImg && window.showcaseDishImages && window.showcaseDishImages[i]) {
+      fallbackImg.src = window.showcaseDishImages[i];
+    }
 
     document
 
@@ -3030,6 +3031,7 @@ document.querySelectorAll(".fcard, .rcard, .tcard").forEach((card) => {
 
     try {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      if (canvas.parentElement) canvas.parentElement.classList.add("three-ready");
     } catch (err) {
       console.warn("Maze WebGL init failed:", err);
       showGameToast("⚠️ 3D WebGL is unavailable in this browser.");

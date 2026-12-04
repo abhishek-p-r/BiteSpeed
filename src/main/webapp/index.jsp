@@ -130,6 +130,164 @@ body {
                         height: 100%;
                         display: block;
                         border-radius: 10px;
+                        position: relative;
+                        z-index: 2;
+                      }
+
+                      /* 3D Fallback & Floating / Dancing Food Visuals */
+                      .hero-visual-container:not(.three-ready) #hero-canvas,
+                      .showcase-img-container:not(.three-ready) #showcase-canvas {
+                        opacity: 0;
+                        pointer-events: none;
+                      }
+
+                      .hero-fallback-stage,
+                      .showcase-fallback-stage,
+                      .maze-fallback-backdrop {
+                        position: absolute;
+                        inset: 0;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        pointer-events: none;
+                        z-index: 1;
+                        perspective: 900px;
+                      }
+
+                      .hero-visual-container.three-ready .hero-fallback-stage,
+                      .showcase-img-container.three-ready .showcase-fallback-stage,
+                      .maze-canvas-wrapper.three-ready .maze-fallback-backdrop {
+                        display: none;
+                      }
+
+                      .hero-visual-container #hero-canvas,
+                      .showcase-img-container #showcase-canvas {
+                        position: relative;
+                        z-index: 2;
+                      }
+
+                      .fallback-halo {
+                        position: absolute;
+                        width: 300px;
+                        height: 300px;
+                        border-radius: 50%;
+                        background: radial-gradient(circle, rgba(212, 168, 83, 0.25) 0%, rgba(255, 107, 53, 0.08) 50%, transparent 72%);
+                        filter: blur(8px);
+                        animation: haloPulse 3.6s ease-in-out infinite alternate;
+                      }
+
+                      .fallback-plate-3d {
+                        position: relative;
+                        width: 290px;
+                        height: 290px;
+                        border-radius: 50%;
+                        padding: 10px;
+                        background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.25), rgba(212, 168, 83, 0.45) 55%, rgba(20, 14, 6, 0.9));
+                        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.7), 0 0 36px rgba(212, 168, 83, 0.28);
+                        animation: danceFloat3D 5.5s ease-in-out infinite;
+                        transform-style: preserve-3d;
+                      }
+
+                      .fallback-plate-3d img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        border-radius: 50%;
+                        display: block;
+                        border: 2px solid rgba(212, 168, 83, 0.55);
+                        transition: transform 0.35s ease, opacity 0.25s ease;
+                      }
+
+                      .showcase-fallback-stage .fallback-plate-3d {
+                        width: 310px;
+                        height: 310px;
+                      }
+
+                      .fallback-pedestal-ring {
+                        position: absolute;
+                        bottom: 42px;
+                        width: 320px;
+                        height: 54px;
+                        border-radius: 50%;
+                        border: 2px solid rgba(212, 168, 83, 0.45);
+                        background: radial-gradient(ellipse at center, rgba(212, 168, 83, 0.18), transparent 70%);
+                        box-shadow: 0 0 24px rgba(212, 168, 83, 0.2);
+                        animation: ringBreathe 5.5s ease-in-out infinite;
+                      }
+
+                      .floating-dish-orbit {
+                        position: absolute;
+                        width: 66px;
+                        height: 66px;
+                        border-radius: 50%;
+                        padding: 3px;
+                        background: linear-gradient(135deg, rgba(212, 168, 83, 0.8), rgba(255, 107, 53, 0.55));
+                        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55), 0 0 16px rgba(212, 168, 83, 0.25);
+                        pointer-events: none;
+                        z-index: 3;
+                        animation: orbitDance var(--dur, 4.8s) ease-in-out infinite;
+                        animation-delay: var(--delay, 0s);
+                      }
+
+                      .floating-dish-orbit img {
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 50%;
+                        object-fit: cover;
+                        display: block;
+                      }
+
+                      .orbit-tl { top: 20px; left: 20px; --dur: 4.6s; --delay: 0s; }
+                      .orbit-tr { top: 24px; right: 20px; --dur: 5.2s; --delay: -1.4s; }
+                      .orbit-bl { bottom: 24px; left: 24px; --dur: 5.0s; --delay: -2.2s; }
+                      .orbit-br { bottom: 20px; right: 24px; --dur: 4.4s; --delay: -0.8s; }
+
+                      .maze-fallback-backdrop {
+                        background:
+                          radial-gradient(circle at 50% 45%, rgba(0, 240, 255, 0.12), transparent 55%),
+                          linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+                        background-size: 100% 100%, 40px 40px, 40px 40px;
+                      }
+
+                      .maze-fallback-drone {
+                        width: 120px;
+                        height: 120px;
+                        border-radius: 50%;
+                        object-fit: cover;
+                        border: 2px solid rgba(0, 240, 255, 0.5);
+                        box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+                        animation: danceFloat3D 4.5s ease-in-out infinite;
+                      }
+
+                      @keyframes danceFloat3D {
+                        0% { transform: translateY(0px) rotateX(12deg) rotateY(-12deg) rotateZ(-2deg) scale(1); }
+                        25% { transform: translateY(-10px) rotateX(16deg) rotateY(8deg) rotateZ(3deg) scale(1.02); }
+                        50% { transform: translateY(-16px) rotateX(10deg) rotateY(14deg) rotateZ(0deg) scale(1.03); }
+                        75% { transform: translateY(-7px) rotateX(15deg) rotateY(-6deg) rotateZ(-3deg) scale(1.01); }
+                        100% { transform: translateY(0px) rotateX(12deg) rotateY(-12deg) rotateZ(-2deg) scale(1); }
+                      }
+
+                      @keyframes orbitDance {
+                        0%, 100% { transform: translateY(0px) translateX(0px) rotate(-6deg) scale(0.96); }
+                        33% { transform: translateY(-12px) translateX(6px) rotate(6deg) scale(1.05); }
+                        66% { transform: translateY(-5px) translateX(-5px) rotate(-3deg) scale(1.0); }
+                      }
+
+                      @keyframes haloPulse {
+                        0% { transform: scale(0.92); opacity: 0.65; }
+                        100% { transform: scale(1.08); opacity: 1; }
+                      }
+
+                      @keyframes ringBreathe {
+                        0%, 100% { transform: scaleX(0.95); opacity: 0.7; }
+                        50% { transform: scaleX(1.05); opacity: 1; }
+                      }
+
+                      @media (max-width: 600px) {
+                        .floating-dish-orbit { width: 50px; height: 50px; }
+                        .fallback-plate-3d { width: 220px; height: 220px; }
+                        .showcase-fallback-stage .fallback-plate-3d { width: 240px; height: 240px; }
                       }
 
                       /* Restaurant grid - proper 3-column layout */
@@ -659,8 +817,18 @@ body {
                         </div>
                       </div>
           <div class="hero-visual">
-    <div class="hero-visual-container">
+    <div class="hero-visual-container" id="hero-visual-container">
         <canvas id="hero-canvas"></canvas>
+        <div class="hero-fallback-stage" aria-hidden="true">
+            <div class="fallback-halo"></div>
+            <div class="fallback-plate-3d">
+                <img src="<%=request.getContextPath()%>/images/indian_thali.png" alt="Grand Royal Indian Thali">
+            </div>
+        </div>
+        <div class="floating-dish-orbit orbit-tl" aria-hidden="true"><img src="<%=request.getContextPath()%>/images/dum_biryani.png" alt=""></div>
+        <div class="floating-dish-orbit orbit-tr" aria-hidden="true"><img src="<%=request.getContextPath()%>/images/paneer_tikka.png" alt=""></div>
+        <div class="floating-dish-orbit orbit-bl" aria-hidden="true"><img src="<%=request.getContextPath()%>/images/butter_chicken.png" alt=""></div>
+        <div class="floating-dish-orbit orbit-br" aria-hidden="true"><img src="<%=request.getContextPath()%>/images/masala_dosa.png" alt=""></div>
     </div>
 </div>
                     </section>
@@ -723,9 +891,45 @@ body {
                             before!
                           </p>
                         </div>
-                   <div class="showcase-img-container">
+                   <div class="showcase-img-container" id="showcase-img-container">
     <canvas id="showcase-canvas"></canvas>
+    <div class="showcase-fallback-stage" aria-hidden="true">
+        <div class="fallback-halo"></div>
+        <div class="fallback-pedestal-ring"></div>
+        <div class="fallback-plate-3d">
+            <img id="showcase-fallback-img" src="<%=request.getContextPath()%>/images/paneer_tikka.png" alt="3D Dish Preview">
+        </div>
+    </div>
+    <div class="floating-dish-orbit orbit-tl" aria-hidden="true"><img src="<%=request.getContextPath()%>/images/gulab_jamun.png" alt=""></div>
+    <div class="floating-dish-orbit orbit-tr" aria-hidden="true"><img src="<%=request.getContextPath()%>/images/sushi_platter.png" alt=""></div>
+    <div class="floating-dish-orbit orbit-bl" aria-hidden="true"><img src="<%=request.getContextPath()%>/images/margherita_pizza.png" alt=""></div>
+    <div class="floating-dish-orbit orbit-br" aria-hidden="true"><img src="<%=request.getContextPath()%>/images/ramen_bowl.png" alt=""></div>
 </div>
+<script>
+window.showcaseDishImages = [
+  "<%=request.getContextPath()%>/images/paneer_tikka.png",
+  "<%=request.getContextPath()%>/images/dum_biryani.png",
+  "<%=request.getContextPath()%>/images/masala_dosa.png",
+  "<%=request.getContextPath()%>/images/gulab_jamun.png",
+  "<%=request.getContextPath()%>/images/butter_chicken.png"
+];
+if (typeof window.setDish !== "function") {
+  window.setDish = function(i, btn) {
+    var img = document.getElementById("showcase-fallback-img");
+    if (img && window.showcaseDishImages[i]) {
+      img.style.opacity = "0.35";
+      img.style.transform = "scale(0.92) rotate(-8deg)";
+      setTimeout(function() {
+        img.src = window.showcaseDishImages[i];
+        img.style.opacity = "1";
+        img.style.transform = "scale(1) rotate(0deg)";
+      }, 120);
+    }
+    document.querySelectorAll(".sctrl").forEach(function(b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+  };
+}
+</script>
                         <div class="showcase-controls">
                           <button class="sctrl active" onclick="setDish(0, this)">🍢 Paneer Tikka</button>
                           <button class="sctrl" onclick="setDish(1, this)">🍲 Dum Biryani</button>
@@ -754,8 +958,14 @@ body {
                         </div>
 
                         <div class="maze-wrapper">
-                          <div class="maze-canvas-wrapper">
+                          <div class="maze-canvas-wrapper" id="maze-canvas-wrapper">
                             <canvas id="maze-canvas"></canvas>
+                            <div class="maze-fallback-backdrop" aria-hidden="true">
+                              <img class="maze-fallback-drone" src="<%=request.getContextPath()%>/images/delivery_drone.png" alt="">
+                              <div class="floating-dish-orbit orbit-tl"><img src="<%=request.getContextPath()%>/images/margherita_pizza.png" alt=""></div>
+                              <div class="floating-dish-orbit orbit-bl"><img src="<%=request.getContextPath()%>/images/bacon_cheeseburger.png" alt=""></div>
+                              <div class="floating-dish-orbit orbit-br"><img src="<%=request.getContextPath()%>/images/sushi_platter.png" alt=""></div>
+                            </div>
 
                             <!-- Floating game controls overlay -->
                             <div class="maze-ui-controls">
