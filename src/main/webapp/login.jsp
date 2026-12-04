@@ -8,6 +8,8 @@
         String role = loggedInUser.getRole();
         if (role != null && (role.equalsIgnoreCase("ADMIN") || role.equalsIgnoreCase("SUPER_ADMIN") || role.equalsIgnoreCase("RESTAURANT_ADMIN") || role.equalsIgnoreCase("VENDOR") || role.equalsIgnoreCase("OWNER"))) {
             response.sendRedirect(request.getContextPath() + "/admin/dashboard.jsp");
+        } else if (role != null && role.equalsIgnoreCase("DELIVERY")) {
+            response.sendRedirect(request.getContextPath() + "/delivery/dashboard.jsp");
         } else {
             response.sendRedirect(request.getContextPath() + "/index.jsp");
         }
@@ -159,8 +161,10 @@
                 <% if (loggedInUser != null) { %>
                     <span class="user-greeting" style="color:var(--text-glow); font-weight:500; margin-right:15px;">Hi, <%= loggedInUser.getFullName() %></span>
                     <a href="<%=request.getContextPath()%>/profile.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Profile</a>
-                    <% if ("ADMIN".equalsIgnoreCase(loggedInUser.getRole())) { %>
-                    <a href="<%=request.getContextPath()%>/admin/orders.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Admin</a>
+                    <% if ("ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "SUPER_ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "RESTAURANT_ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "VENDOR".equalsIgnoreCase(loggedInUser.getRole()) || "OWNER".equalsIgnoreCase(loggedInUser.getRole())) { %>
+                    <a href="<%=request.getContextPath()%>/admin/dashboard.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Admin</a>
+                    <% } else if ("DELIVERY".equalsIgnoreCase(loggedInUser.getRole())) { %>
+                    <a href="<%=request.getContextPath()%>/delivery/dashboard.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Delivery Portal</a>
                     <% } %>
                     <a href="<%=request.getContextPath()%>/logout" class="auth-btn" style="text-decoration:none; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Logout</a>
                 <% } else { %>
@@ -271,7 +275,16 @@
                 </div>
 
                 <div class="auth-footer-prompt" style="font-size: 0.84rem;">
-                    New Courier Operator? <a href="register.jsp">Initialize Account Registration</a>
+                    New Operator? <a href="register.jsp">Create Account</a>
+                </div>
+                <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); text-align: center;">
+                    <div style="font-size: 0.74rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">Register by Portal Role</div>
+                    <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">
+                        <a href="register.jsp?role=CUSTOMER" style="font-size:0.76rem; padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.16); color:#e2e8f0; text-decoration:none;">🍽️ Customer</a>
+                        <a href="register.jsp?role=RESTAURANT_ADMIN" style="font-size:0.76rem; padding:5px 10px; border-radius:999px; border:1px solid rgba(212,168,83,0.45); color:#d4a853; text-decoration:none;">🏢 Restaurant Partner</a>
+                        <a href="register.jsp?role=DELIVERY" style="font-size:0.76rem; padding:5px 10px; border-radius:999px; border:1px solid rgba(34,197,94,0.45); color:#22c55e; text-decoration:none;">🛵 Delivery Partner</a>
+                        <a href="register.jsp?role=ADMIN" style="font-size:0.76rem; padding:5px 10px; border-radius:999px; border:1px solid rgba(0,240,255,0.45); color:#00f0ff; text-decoration:none;">👑 Admin</a>
+                    </div>
                 </div>
             </div>
         </div>

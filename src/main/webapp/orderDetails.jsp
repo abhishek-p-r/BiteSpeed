@@ -7,6 +7,8 @@
 <%@ page import="com.tap.daoimplementation.OrderItemDAOImpl" %>
 <%@ page import="com.tap.daoimplementation.MenuDAOImpl" %>
 <%@ page import="com.tap.daoimplementation.RestaurantDAOImpl" %>
+<%@ page import="com.tap.daoimplementation.DeliveryTrackingDAOImpl" %>
+<%@ page import="com.tap.model.DeliveryTracking" %>
 <%@ page import="java.util.List" %>
 <%
     User loggedInUser = (User) session.getAttribute("user");
@@ -260,8 +262,10 @@
             <div id="auth-header-container" class="auth-header-container">
                 <span class="user-greeting" style="color:var(--text-glow); font-weight:500; margin-right:15px;">Hi, <%= loggedInUser.getFullName() %></span>
                 <a href="<%=request.getContextPath()%>/profile.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Profile</a>
-                <% if ("ADMIN".equalsIgnoreCase(loggedInUser.getRole())) { %>
-                <a href="<%=request.getContextPath()%>/admin/orders.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Admin</a>
+                <% if (loggedInUser.getRole() != null && ("ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "SUPER_ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "RESTAURANT_ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "VENDOR".equalsIgnoreCase(loggedInUser.getRole()) || "OWNER".equalsIgnoreCase(loggedInUser.getRole()))) { %>
+                <a href="<%=request.getContextPath()%>/admin/dashboard.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;"><%= ("ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "SUPER_ADMIN".equalsIgnoreCase(loggedInUser.getRole())) ? "Admin" : "Restaurant Portal" %></a>
+                <% } else if ("DELIVERY".equalsIgnoreCase(loggedInUser.getRole())) { %>
+                <a href="<%=request.getContextPath()%>/delivery/dashboard.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Delivery Portal</a>
                 <% } %>
                 <a href="<%=request.getContextPath()%>/logout" class="auth-btn" style="text-decoration:none; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Logout</a>
             </div>
@@ -302,25 +306,39 @@
             </div>
 
             <!-- TRACKER STEPPER -->
+            <%
+                int stepStage = 1;
+                if ("PREPARING".equals(status) || "CONFIRMED".equals(status)) stepStage = 2;
+                else if ("OUT_FOR_DELIVERY".equals(status)) stepStage = 3;
+                else if ("DELIVERED".equals(status)) stepStage = 4;
+
+                String liveTrackNote = "Kitchen Dispatch Queued";
+                try {
+                    List<DeliveryTracking> trList = new DeliveryTrackingDAOImpl().getTrackingByOrder(order.getOrderId());
+                    if (trList != null && !trList.isEmpty()) {
+                        liveTrackNote = trList.get(0).getCurrentLocation();
+                    }
+                } catch (Exception ignored) {}
+            %>
             <div class="order-stepper-container">
                 <div class="stepper-header">
-                    <span><strong>Live Delivery Status</strong></span>
-                    <span style="color: #00f0ff;">Estimated Arrival: ~30 Mins</span>
+                    <span><strong>Live Delivery Status</strong> • <small style="color:#94a3b8;"><%= liveTrackNote %></small></span>
+                    <span style="color: #00f0ff;"><%= "DELIVERED".equals(status) ? "Delivered" : "Estimated Arrival: ~30 Mins" %></span>
                 </div>
                 <div class="stepper-progress">
-                    <div class="stepper-node done">
+                    <div class="stepper-node <%= stepStage > 1 ? "done" : "active" %>">
                         <div class="stepper-dot">✓</div>
                         <div class="stepper-txt">Order Placed</div>
                     </div>
-                    <div class="stepper-node active">
+                    <div class="stepper-node <%= stepStage > 2 ? "done" : (stepStage == 2 ? "active" : "") %>">
                         <div class="stepper-dot">🍳</div>
                         <div class="stepper-txt">Preparing</div>
                     </div>
-                    <div class="stepper-node">
+                    <div class="stepper-node <%= stepStage > 3 ? "done" : (stepStage == 3 ? "active" : "") %>">
                         <div class="stepper-dot">🛵</div>
                         <div class="stepper-txt">Out for Delivery</div>
                     </div>
-                    <div class="stepper-node">
+                    <div class="stepper-node <%= stepStage >= 4 ? "done" : "" %>">
                         <div class="stepper-dot">📍</div>
                         <div class="stepper-txt">Delivered</div>
                     </div>

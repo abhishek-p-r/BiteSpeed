@@ -3,6 +3,8 @@ package com.tap.utility;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
@@ -360,9 +362,126 @@ public class DBConnection {
                 System.err.println("Schema init failed: " + ex.getMessage());
             }
             if (allOk) {
+                seedStarterData(con);
                 schemaInitialized = true;
                 System.out.println("Database schema verified on tap_foods.");
             }
+        }
+    }
+
+    /**
+     * Seeds starter restaurants, menu items, coupons, and delivery agent only when empty.
+     */
+    private static void seedStarterData(Connection con) {
+        try (Statement st = con.createStatement()) {
+            int restCount = 0;
+            try (ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM restaurants")) {
+                if (rs.next()) {
+                    restCount = rs.getInt(1);
+                }
+            }
+            if (restCount == 0) {
+                String insertRest = "INSERT INTO restaurants "
+                    + "(owner_id, restaurant_name, description, cuisine_type, phone, email, address, city, state, pincode, opening_time, closing_time, image, rating, is_active) "
+                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                Object[][] restaurants = {
+                    {0, "Empire Kitchen", "Royal Mughlai, wood-fired tandoor & aromatic Dum Biryani.", "North Indian, Biryani", "+91 8040112201", "empire@bitespeed.in", "80 Feet Rd, Indiranagar", "Bengaluru", "Karnataka", "560038", "09:00 AM", "11:30 PM", "empire.png", 4.8, true},
+                    {0, "Domino's Artisanal", "Neapolitan stone-baked pizzas & truffle garlic knots.", "Italian, Pizza", "+91 8040112202", "pizza@bitespeed.in", "Church Street, MG Road", "Bengaluru", "Karnataka", "560001", "10:00 AM", "11:59 PM", "dominos.jpg", 4.7, true},
+                    {0, "Chinese Wok Express", "Hand-pulled ramen bowls, crispy dim sum & wok classics.", "Asian, Chinese", "+91 8040112203", "wok@bitespeed.in", "12th Main, Koramangala", "Bengaluru", "Karnataka", "560034", "11:00 AM", "11:00 PM", "chinesewok.png", 4.6, true},
+                    {0, "Udupi Heritage", "Crisp golden dosas, filter coffee & South Indian thalis.", "South Indian, Vegetarian", "+91 8040112204", "udupi@bitespeed.in", "Jayanagar 4th Block", "Bengaluru", "Karnataka", "560011", "07:00 AM", "10:30 PM", "udupi.png", 4.9, true}
+                };
+                int[] restIds = new int[restaurants.length];
+                try (PreparedStatement ps = con.prepareStatement(insertRest, Statement.RETURN_GENERATED_KEYS)) {
+                    for (int i = 0; i < restaurants.length; i++) {
+                        Object[] r = restaurants[i];
+                        ps.setInt(1, (Integer) r[0]);
+                        ps.setString(2, (String) r[1]);
+                        ps.setString(3, (String) r[2]);
+                        ps.setString(4, (String) r[3]);
+                        ps.setString(5, (String) r[4]);
+                        ps.setString(6, (String) r[5]);
+                        ps.setString(7, (String) r[6]);
+                        ps.setString(8, (String) r[7]);
+                        ps.setString(9, (String) r[8]);
+                        ps.setString(10, (String) r[9]);
+                        ps.setString(11, (String) r[10]);
+                        ps.setString(12, (String) r[11]);
+                        ps.setString(13, (String) r[12]);
+                        ps.setDouble(14, (Double) r[13]);
+                        ps.setBoolean(15, (Boolean) r[14]);
+                        ps.executeUpdate();
+                        try (ResultSet keys = ps.getGeneratedKeys()) {
+                            restIds[i] = keys.next() ? keys.getInt(1) : (i + 1);
+                        }
+                    }
+                }
+
+                int menuCount = 0;
+                try (ResultSet rsM = st.executeQuery("SELECT COUNT(*) FROM menu")) {
+                    if (rsM.next()) {
+                        menuCount = rsM.getInt(1);
+                    }
+                }
+                if (menuCount == 0) {
+                    Object[][] menus = {
+                        {restIds[0], "Royal Hyderabadi Dum Biryani", "Slow-cooked saffron basmati rice with tender spiced chicken & mint raita.", 349.0, "Main Course", "biryani.jpg"},
+                        {restIds[0], "Old Delhi Butter Chicken", "Charred tandoori chicken simmered in velvety makhani tomato gravy.", 389.0, "Main Course", "butter_chicken.png"},
+                        {restIds[0], "Smoked Paneer Tikka", "Char-grilled cottage cheese cubes glazed with Kashmiri spices.", 279.0, "Starters", "paneer_tikka.png"},
+                        {restIds[1], "Margherita Classica", "San Marzano tomato sauce, fior di latte mozzarella & sweet basil.", 329.0, "Pizza", "margherita_pizza.png"},
+                        {restIds[1], "Loaded Smokehouse Burger", "Double seared patty with cheddar, crispy bacon & caramelized onions.", 299.0, "Fast Food", "bacon_cheeseburger.png"},
+                        {restIds[2], "Tokyo Shoyu Ramen Bowl", "Rich slow-simmered broth, springy noodles, nori & soft-boiled egg.", 359.0, "Bowls", "ramen_bowl.png"},
+                        {restIds[2], "Crispy Waffle Fries", "Golden lattice-cut fries dusted with truffle herb seasoning.", 169.0, "Sides", "waffle_fries.png"},
+                        {restIds[3], "Mysore Masala Dosa", "Ghee-roasted crepe stuffed with spiced potato masala & coconut chutney.", 149.0, "Breakfast", "masala_dosa.png"},
+                        {restIds[3], "Warm Saffron Gulab Jamun", "Cardamom-infused milk dumplings soaked in rose sugar syrup.", 129.0, "Desserts", "gulab_jamun.png"}
+                    };
+                    String insertMenu = "INSERT INTO menu (restaurant_id, item_name, description, price, is_available, category, image_path) VALUES (?, ?, ?, ?, true, ?, ?)";
+                    String insertMenuItems = "INSERT INTO menu_items (restaurant_id, item_name, description, price, is_available, category, image, image_path) VALUES (?, ?, ?, ?, true, ?, ?, ?)";
+                    try (PreparedStatement psM = con.prepareStatement(insertMenu);
+                         PreparedStatement psMi = con.prepareStatement(insertMenuItems)) {
+                        for (Object[] m : menus) {
+                            psM.setInt(1, (Integer) m[0]);
+                            psM.setString(2, (String) m[1]);
+                            psM.setString(3, (String) m[2]);
+                            psM.setDouble(4, (Double) m[3]);
+                            psM.setString(5, (String) m[4]);
+                            psM.setString(6, (String) m[5]);
+                            psM.executeUpdate();
+
+                            psMi.setInt(1, (Integer) m[0]);
+                            psMi.setString(2, (String) m[1]);
+                            psMi.setString(3, (String) m[2]);
+                            psMi.setDouble(4, (Double) m[3]);
+                            psMi.setString(5, (String) m[4]);
+                            psMi.setString(6, (String) m[5]);
+                            psMi.setString(7, (String) m[5]);
+                            psMi.executeUpdate();
+                        }
+                    }
+                }
+            }
+
+            int couponCount = 0;
+            try (ResultSet rsC = st.executeQuery("SELECT COUNT(*) FROM coupons")) {
+                if (rsC.next()) {
+                    couponCount = rsC.getInt(1);
+                }
+            }
+            if (couponCount == 0) {
+                st.executeUpdate("INSERT INTO coupons (coupon_code, discount_percentage, expiry_date, minimum_order_amount, is_active) VALUES ('SAVE20', 20.0, '2028-12-31', 299.0, true)");
+                st.executeUpdate("INSERT INTO coupons (coupon_code, discount_percentage, expiry_date, minimum_order_amount, is_active) VALUES ('BITESPEED150', 15.0, '2028-12-31', 499.0, true)");
+            }
+
+            int agentCount = 0;
+            try (ResultSet rsA = st.executeQuery("SELECT COUNT(*) FROM delivery_agents")) {
+                if (rsA.next()) {
+                    agentCount = rsA.getInt(1);
+                }
+            }
+            if (agentCount == 0) {
+                st.executeUpdate("INSERT INTO delivery_agents (full_name, phone, email, vehicle_number, vehicle_type, status) VALUES ('Vikram Drone Alpha', '+91 9876543210', 'courier@bitespeed.in', 'BS-01', 'Quantum Drone', 'AVAILABLE')");
+            }
+        } catch (SQLException ex) {
+            System.err.println("Starter data seed warning: " + ex.getMessage());
         }
     }
 

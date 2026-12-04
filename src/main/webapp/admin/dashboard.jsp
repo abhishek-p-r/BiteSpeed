@@ -55,25 +55,23 @@
     }
 
     boolean needScopePrompt = false;
-    if (session.getAttribute("scopeConfirmed") == null && (adminRole == null || (assignedRestaurantId == null || assignedRestaurantId == 0))) {
-        needScopePrompt = true;
-    }
     if (request.getParameter("scope_updated") != null) {
         session.setAttribute("scopeConfirmed", Boolean.TRUE);
-        needScopePrompt = false;
     }
 
     String pageTitle = isSuperAdmin ? "Website Creator Master Deck" : "Restaurant Owner Portal";
     String cardThemeClass = isSuperAdmin ? "super-admin" : "owner-admin";
     String roleBadgeText = isSuperAdmin ? "👑 WEBSITE CREATOR / SUPER ADMIN" : "🏢 RESTAURANT OWNER PORTAL";
 
-    String myRestUrl = "restaurants.jsp";
-    String myRestName = "Restaurant #" + assignedRestaurantId;
+    String myRestUrl = "addRestaurant.jsp";
+    String myRestName = "Unassigned Restaurant";
     String myDeckTitle = "My Restaurant Deck";
     if (myRest != null) {
         myRestUrl = "editRestaurant.jsp?restaurantId=" + myRest.getRestaurantId();
         myRestName = myRest.getRestaurantName();
         myDeckTitle = myRest.getRestaurantName();
+    } else if (isSuperAdmin) {
+        myRestUrl = "restaurants.jsp";
     }
 %>
 <!DOCTYPE html>
@@ -474,6 +472,18 @@
                     <span class="icon">📦</span>
                     <span>All Orders Log</span>
                 </a>
+                <a href="coupons.jsp" class="nav-lnk">
+                    <span class="icon">🎟️</span>
+                    <span>Coupons</span>
+                </a>
+                <a href="payments.jsp" class="nav-lnk">
+                    <span class="icon">💳</span>
+                    <span>Payments Ledger</span>
+                </a>
+                <a href="reviews.jsp" class="nav-lnk">
+                    <span class="icon">⭐</span>
+                    <span>Reviews</span>
+                </a>
                 <a href="loginHistory.jsp" class="nav-lnk">
                     <span class="icon">🛡️</span>
                     <span>Audit Logs</span>
@@ -481,6 +491,10 @@
                 <a href="reports.jsp" class="nav-lnk">
                     <span class="icon">📊</span>
                     <span>Global Analytics</span>
+                </a>
+                <a href="../delivery/dashboard.jsp" class="nav-lnk">
+                    <span class="icon">🛵</span>
+                    <span>Delivery Portal</span>
                 </a>
             </div>
         <% } else { %>
@@ -490,7 +504,7 @@
             <div class="admin-nav">
                 <a href="<%= myRestUrl %>" class="nav-lnk">
                     <span class="icon">🏢</span>
-                    <span>My Restaurant</span>
+                    <span><%= myRest != null ? "My Restaurant" : "+ Add My Restaurant" %></span>
                 </a>
                 <a href="menus.jsp" class="nav-lnk">
                     <span class="icon">🍔</span>
@@ -500,11 +514,15 @@
                     <span class="icon">📦</span>
                     <span>My Live Orders</span>
                 </a>
+                <a href="payments.jsp" class="nav-lnk">
+                    <span class="icon">💳</span>
+                    <span>Payments</span>
+                </a>
                 <a href="loginHistory.jsp" class="nav-lnk">
                     <span class="icon">🛡️</span>
                     <span>Audit Logs</span>
                 </a>
-                <a href="reports.jsp" class="nav-lnk" style="grid-column: span 2;">
+                <a href="reports.jsp" class="nav-lnk">
                     <span class="icon">📊</span>
                     <span>Restaurant Analytics</span>
                 </a>

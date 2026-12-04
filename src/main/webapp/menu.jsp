@@ -198,12 +198,17 @@
 																	class="auth-btn"
 																	style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">
 																	Orders </a>
-																<% if (loggedInUser.getRole() != null && (loggedInUser.getRole().equalsIgnoreCase("ADMIN") || loggedInUser.getRole().equalsIgnoreCase("SUPER_ADMIN") || loggedInUser.getRole().equalsIgnoreCase("RESTAURANT_ADMIN")))
+																<% if (loggedInUser.getRole() != null && (loggedInUser.getRole().equalsIgnoreCase("ADMIN") || loggedInUser.getRole().equalsIgnoreCase("SUPER_ADMIN") || loggedInUser.getRole().equalsIgnoreCase("RESTAURANT_ADMIN") || loggedInUser.getRole().equalsIgnoreCase("VENDOR") || loggedInUser.getRole().equalsIgnoreCase("OWNER")))
 																	{ %>
-																	<a href="<%=request.getContextPath()%>/admin/orders.jsp"
+																	<a href="<%=request.getContextPath()%>/admin/dashboard.jsp"
 																		class="auth-btn"
 																		style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">
-																		Admin </a>
+																		<%= ("ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "SUPER_ADMIN".equalsIgnoreCase(loggedInUser.getRole())) ? "Admin" : "Restaurant Portal" %> </a>
+																	<% } else if (loggedInUser.getRole() != null && loggedInUser.getRole().equalsIgnoreCase("DELIVERY")) { %>
+																	<a href="<%=request.getContextPath()%>/delivery/dashboard.jsp"
+																		class="auth-btn"
+																		style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">
+																		Delivery Portal </a>
 																	<% } %>
 																		<a href="<%=request.getContextPath()%>/logout"
 																			class="auth-btn"

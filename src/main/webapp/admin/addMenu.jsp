@@ -25,12 +25,12 @@
     }
 
     List<Restaurant> restaurants = restaurantDAO.getAllRestaurants();
+    boolean isSuperAdmin = "SUPER_ADMIN".equalsIgnoreCase(adminRole) || 
+        ("ADMIN".equalsIgnoreCase(loggedInUser.getRole()) && (assignedRestaurantId == null || assignedRestaurantId <= 0));
+
     if ((assignedRestaurantId == null || assignedRestaurantId <= 0) && restaurants != null && !restaurants.isEmpty()) {
         assignedRestaurantId = restaurants.get(0).getRestaurantId();
     }
-
-    boolean isSuperAdmin = "SUPER_ADMIN".equalsIgnoreCase(adminRole) || 
-        ("ADMIN".equalsIgnoreCase(loggedInUser.getRole()) && (assignedRestaurantId == null || assignedRestaurantId <= 0));
 
     String message = "";
     boolean success = false;

@@ -10,9 +10,14 @@
         response.sendRedirect(request.getContextPath() + "/login.jsp?error=please_login");
         return;
     }
-    
-    Integer assignedRestaurantId = (Integer) session.getAttribute("assignedRestaurantId");
+    String uRole = loggedInUser.getRole();
     String adminRole = (String) session.getAttribute("adminRole");
+    if (!"ADMIN".equalsIgnoreCase(uRole) && !"SUPER_ADMIN".equalsIgnoreCase(uRole) && !"RESTAURANT_ADMIN".equalsIgnoreCase(uRole) && !"VENDOR".equalsIgnoreCase(uRole) && !"OWNER".equalsIgnoreCase(uRole) && !"SUPER_ADMIN".equalsIgnoreCase(adminRole) && !"RESTAURANT_ADMIN".equalsIgnoreCase(adminRole)) {
+        response.sendRedirect(request.getContextPath() + "/login.jsp?error=unauthorized");
+        return;
+    }
+
+    Integer assignedRestaurantId = (Integer) session.getAttribute("assignedRestaurantId");
     RestaurantDAOImpl rDAO = new RestaurantDAOImpl();
 
     // Handle Restaurant Deletion

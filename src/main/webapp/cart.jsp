@@ -191,8 +191,10 @@ if (cart != null) {
 				%>
 					<span class="user-greeting" style="color: var(--text-glow); font-weight: 500; margin-right: 15px;"> Hi, <%=loggedInUser.getFullName()%> </span>
 					<a href="<%=request.getContextPath()%>/profile.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;"> Profile </a>
-					<% if ("ADMIN".equalsIgnoreCase(loggedInUser.getRole())) { %>
-					<a href="<%=request.getContextPath()%>/admin/orders.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;"> Admin </a>
+					<% if (loggedInUser.getRole() != null && ("ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "SUPER_ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "RESTAURANT_ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "VENDOR".equalsIgnoreCase(loggedInUser.getRole()) || "OWNER".equalsIgnoreCase(loggedInUser.getRole()))) { %>
+					<a href="<%=request.getContextPath()%>/admin/dashboard.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;"> <%= ("ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "SUPER_ADMIN".equalsIgnoreCase(loggedInUser.getRole())) ? "Admin" : "Restaurant Portal" %> </a>
+					<% } else if ("DELIVERY".equalsIgnoreCase(loggedInUser.getRole())) { %>
+					<a href="<%=request.getContextPath()%>/delivery/dashboard.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;"> Delivery Portal </a>
 					<% } %>
 					<a href="<%=request.getContextPath()%>/logout" class="auth-btn" style="text-decoration:none; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;"> Logout </a>
 				<%

@@ -8,10 +8,16 @@
         String role = loggedInUser.getRole();
         if (role != null && (role.equalsIgnoreCase("ADMIN") || role.equalsIgnoreCase("SUPER_ADMIN") || role.equalsIgnoreCase("RESTAURANT_ADMIN") || role.equalsIgnoreCase("VENDOR") || role.equalsIgnoreCase("OWNER"))) {
             response.sendRedirect(request.getContextPath() + "/admin/dashboard.jsp");
+        } else if (role != null && role.equalsIgnoreCase("DELIVERY")) {
+            response.sendRedirect(request.getContextPath() + "/delivery/dashboard.jsp");
         } else {
             response.sendRedirect(request.getContextPath() + "/index.jsp");
         }
         return;
+    }
+    String preRole = request.getParameter("role");
+    if (preRole == null || preRole.trim().isEmpty()) {
+        preRole = "CUSTOMER";
     }
     Map<Integer, CartItem> cart = (Map<Integer, CartItem>) session.getAttribute("cart");
     int cartCount = 0;
@@ -158,8 +164,10 @@
                 <% if (loggedInUser != null) { %>
                     <span class="user-greeting" style="color:var(--text-glow); font-weight:500; margin-right:15px;">Hi, <%= loggedInUser.getFullName() %></span>
                     <a href="<%=request.getContextPath()%>/profile.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Profile</a>
-                    <% if ("ADMIN".equalsIgnoreCase(loggedInUser.getRole())) { %>
-                    <a href="<%=request.getContextPath()%>/admin/orders.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Admin</a>
+                    <% if ("ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "SUPER_ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "RESTAURANT_ADMIN".equalsIgnoreCase(loggedInUser.getRole()) || "VENDOR".equalsIgnoreCase(loggedInUser.getRole()) || "OWNER".equalsIgnoreCase(loggedInUser.getRole())) { %>
+                    <a href="<%=request.getContextPath()%>/admin/dashboard.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Admin</a>
+                    <% } else if ("DELIVERY".equalsIgnoreCase(loggedInUser.getRole())) { %>
+                    <a href="<%=request.getContextPath()%>/delivery/dashboard.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Delivery Portal</a>
                     <% } %>
                     <a href="<%=request.getContextPath()%>/logout" class="auth-btn" style="text-decoration:none; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Logout</a>
                 <% } else { %>
@@ -225,9 +233,10 @@
                         <label for="role">Register As</label>
                         <select id="role" name="role" required style="background: rgba(255,255,255,0.05); color:#fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px;">
                             <option value="" style="background: #111827;">-- Select Role --</option>
-                            <option value="CUSTOMER" selected style="background: #111827;">Customer</option>
-                            <option value="DELIVERY" style="background: #111827;">Delivery Partner</option>
-                            <option value="ADMIN" style="background: #111827;">Admin</option>
+                            <option value="CUSTOMER" <%= "CUSTOMER".equalsIgnoreCase(preRole) ? "selected" : "" %> style="background: #111827;">Customer</option>
+                            <option value="RESTAURANT_ADMIN" <%= ("RESTAURANT_ADMIN".equalsIgnoreCase(preRole) || "OWNER".equalsIgnoreCase(preRole) || "VENDOR".equalsIgnoreCase(preRole)) ? "selected" : "" %> style="background: #111827;">Restaurant Partner / Owner</option>
+                            <option value="DELIVERY" <%= "DELIVERY".equalsIgnoreCase(preRole) ? "selected" : "" %> style="background: #111827;">Delivery Partner</option>
+                            <option value="ADMIN" <%= ("ADMIN".equalsIgnoreCase(preRole) || "SUPER_ADMIN".equalsIgnoreCase(preRole)) ? "selected" : "" %> style="background: #111827;">Admin</option>
                         </select>
                     </div>
 

@@ -1,10 +1,13 @@
 package com.tap.servlet;
 
 import com.tap.dao.AdminDAO;
+import com.tap.dao.DeliveryAgentDAO;
 import com.tap.dao.UserDAO;
 import com.tap.daoimplementation.AdminDAOImpl;
+import com.tap.daoimplementation.DeliveryAgentDAOImpl;
 import com.tap.daoimplementation.UserDAOImpl;
 import com.tap.model.Admin;
+import com.tap.model.DeliveryAgent;
 import com.tap.model.User;
 
 import jakarta.servlet.RequestDispatcher;
@@ -26,6 +29,7 @@ public class RegisterServlet extends HttpServlet {
 
     private UserDAO userDAO;
     private AdminDAO adminDAO;
+    private DeliveryAgentDAO deliveryAgentDAO;
 
 
     @Override
@@ -33,6 +37,7 @@ public class RegisterServlet extends HttpServlet {
 
         userDAO = new UserDAOImpl();
         adminDAO = new AdminDAOImpl();
+        deliveryAgentDAO = new DeliveryAgentDAOImpl();
 
     }
 
@@ -130,7 +135,7 @@ public class RegisterServlet extends HttpServlet {
 
             if(result) {
 
-                if ("ADMIN".equalsIgnoreCase(role.trim())) {
+                if ("ADMIN".equalsIgnoreCase(role.trim()) || "SUPER_ADMIN".equalsIgnoreCase(role.trim())) {
                     try {
                         Admin admin = new Admin();
                         admin.setName(fullName.trim());
@@ -141,6 +146,20 @@ public class RegisterServlet extends HttpServlet {
                         admin.setRole("ADMIN");
                         admin.setActive(true);
                         adminDAO.addAdmin(admin);
+                    } catch (Exception ex) {
+                        ex.printStackTrace();
+                    }
+                } else if ("DELIVERY".equalsIgnoreCase(role.trim())) {
+                    try {
+                        DeliveryAgent agent = new DeliveryAgent(
+                            fullName.trim(),
+                            phone.trim(),
+                            email.trim(),
+                            "BS-" + (System.currentTimeMillis() % 10000),
+                            "Drone / Bike",
+                            "AVAILABLE"
+                        );
+                        deliveryAgentDAO.addAgent(agent);
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }

@@ -9,13 +9,19 @@
         return;
     }
     
+    String uRole = loggedInUser.getRole();
     Integer assignedRestaurantId = (Integer) session.getAttribute("assignedRestaurantId");
     String adminRole = (String) session.getAttribute("adminRole");
-    boolean isSuperAdmin = "SUPER_ADMIN".equalsIgnoreCase(adminRole) || 
-        ("ADMIN".equalsIgnoreCase(loggedInUser.getRole()) && (assignedRestaurantId == null || assignedRestaurantId == 0));
+    boolean canManageRestaurant = "ADMIN".equalsIgnoreCase(uRole)
+            || "SUPER_ADMIN".equalsIgnoreCase(uRole)
+            || "RESTAURANT_ADMIN".equalsIgnoreCase(uRole)
+            || "VENDOR".equalsIgnoreCase(uRole)
+            || "OWNER".equalsIgnoreCase(uRole)
+            || "SUPER_ADMIN".equalsIgnoreCase(adminRole)
+            || "RESTAURANT_ADMIN".equalsIgnoreCase(adminRole);
 
-    if (!isSuperAdmin) {
-        response.sendRedirect("dashboard.jsp");
+    if (!canManageRestaurant) {
+        response.sendRedirect(request.getContextPath() + "/login.jsp?error=unauthorized");
         return;
     }
 
@@ -50,7 +56,14 @@
             r.setOpeningTime("09:00 AM");
             r.setClosingTime("11:00 PM");
 
-            new RestaurantDAOImpl().addRestaurant(r);
+            RestaurantDAOImpl restDao = new RestaurantDAOImpl();
+            restDao.addRestaurant(r);
+            Restaurant createdRest = restDao.getRestaurantByOwnerId(loggedInUser.getUserId());
+            if (createdRest != null && !"SUPER_ADMIN".equalsIgnoreCase(adminRole) && !"ADMIN".equalsIgnoreCase(uRole)) {
+                session.setAttribute("assignedRestaurantId", createdRest.getRestaurantId());
+                session.setAttribute("assignedRestaurant", createdRest);
+                session.setAttribute("adminRole", "RESTAURANT_ADMIN");
+            }
             message = "🎉 Restaurant '" + name + "' registered successfully!";
         } catch (Exception e) {
             message = "❌ Failed to add restaurant: " + e.getMessage();

@@ -2,8 +2,13 @@
 <%@ page import="com.tap.model.User" %>
 <%
     User loggedInUser = (User) session.getAttribute("user");
-    if (loggedInUser == null || !"admin".equalsIgnoreCase(loggedInUser.getRole())) {
+    String adminRole = (String) session.getAttribute("adminRole");
+    if (loggedInUser == null) {
         response.sendRedirect(request.getContextPath() + "/login.jsp?error=please_login");
+        return;
+    }
+    if (!"ADMIN".equalsIgnoreCase(loggedInUser.getRole()) && !"SUPER_ADMIN".equalsIgnoreCase(loggedInUser.getRole()) && !"SUPER_ADMIN".equalsIgnoreCase(adminRole)) {
+        response.sendRedirect(request.getContextPath() + "/login.jsp?error=unauthorized");
         return;
     }
 %>

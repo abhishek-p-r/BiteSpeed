@@ -743,9 +743,12 @@ body {
                               style="text-decoration:none; margin-right: 8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Profile</a>
                             <a href="<%=request.getContextPath()%>/orders.jsp" class="auth-btn"
                               style="text-decoration:none; margin-right: 8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Orders</a>
-                            <% if (u.getRole() != null && (u.getRole().equalsIgnoreCase("ADMIN") || u.getRole().equalsIgnoreCase("SUPER_ADMIN") || u.getRole().equalsIgnoreCase("RESTAURANT_ADMIN"))) { %>
-                              <a href="<%=request.getContextPath()%>/admin/orders.jsp" class="auth-btn"
-                                style="text-decoration:none; margin-right: 8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Admin</a>
+                            <% if (u.getRole() != null && (u.getRole().equalsIgnoreCase("ADMIN") || u.getRole().equalsIgnoreCase("SUPER_ADMIN") || u.getRole().equalsIgnoreCase("RESTAURANT_ADMIN") || u.getRole().equalsIgnoreCase("VENDOR") || u.getRole().equalsIgnoreCase("OWNER"))) { %>
+                              <a href="<%=request.getContextPath()%>/admin/dashboard.jsp" class="auth-btn"
+                                style="text-decoration:none; margin-right: 8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;"><%= ("ADMIN".equalsIgnoreCase(u.getRole()) || "SUPER_ADMIN".equalsIgnoreCase(u.getRole())) ? "Admin" : "Restaurant Portal" %></a>
+                              <% } else if (u.getRole() != null && u.getRole().equalsIgnoreCase("DELIVERY")) { %>
+                              <a href="<%=request.getContextPath()%>/delivery/dashboard.jsp" class="auth-btn"
+                                style="text-decoration:none; margin-right: 8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Delivery Portal</a>
                               <% } %>
                                 <a href="<%=request.getContextPath()%>/logout" class="auth-btn"
                                   style="text-decoration:none; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Logout</a>
@@ -775,6 +778,17 @@ body {
                       <a href="<%=request.getContextPath()%>/cart.jsp" onclick="closeMnav()">Cart</a>
                       <a href="<%=request.getContextPath()%>/orders.jsp" onclick="closeMnav()">Orders</a>
                       <a href="<%=request.getContextPath()%>/profile.jsp" onclick="closeMnav()">Profile</a>
+                      <% if (u != null && u.getRole() != null && (u.getRole().equalsIgnoreCase("ADMIN") || u.getRole().equalsIgnoreCase("SUPER_ADMIN") || u.getRole().equalsIgnoreCase("RESTAURANT_ADMIN") || u.getRole().equalsIgnoreCase("VENDOR") || u.getRole().equalsIgnoreCase("OWNER"))) { %>
+                        <a href="<%=request.getContextPath()%>/admin/dashboard.jsp" onclick="closeMnav()"><%= ("ADMIN".equalsIgnoreCase(u.getRole()) || "SUPER_ADMIN".equalsIgnoreCase(u.getRole())) ? "Admin Panel" : "Restaurant Portal" %></a>
+                      <% } else if (u != null && u.getRole() != null && u.getRole().equalsIgnoreCase("DELIVERY")) { %>
+                        <a href="<%=request.getContextPath()%>/delivery/dashboard.jsp" onclick="closeMnav()">Delivery Portal</a>
+                      <% } %>
+                      <% if (u == null) { %>
+                        <a href="<%=request.getContextPath()%>/login.jsp" onclick="closeMnav()">Sign In</a>
+                        <a href="<%=request.getContextPath()%>/register.jsp" onclick="closeMnav()">Sign Up</a>
+                      <% } else { %>
+                        <a href="<%=request.getContextPath()%>/logout" onclick="closeMnav()">Logout</a>
+                      <% } %>
                     </div>
 
                     <!-- HERO -->
