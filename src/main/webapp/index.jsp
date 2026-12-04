@@ -871,7 +871,7 @@ List<Restaurant> dbRestaurants = null;
 
 try {
     dbRestaurants = new RestaurantDAOImpl().getAllRestaurants();
-} catch (Exception e) {
+} catch (Throwable e) {
     application.log("ERROR: Failed to load homepage restaurants", e);
 }
 
@@ -977,7 +977,7 @@ try {
 
     try {
         dbMenus = new MenuDAOImpl().getAllMenus();
-    } catch (Exception e) {
+    } catch (Throwable e) {
         application.log("ERROR: Failed to load homepage menus", e);
     }
 
