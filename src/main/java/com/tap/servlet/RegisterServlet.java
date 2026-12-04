@@ -73,8 +73,6 @@ public class RegisterServlet extends HttpServlet {
             
             String role = request.getParameter("role");
 
-            String hashpw = BCrypt.hashpw(password, BCrypt.gensalt(12));
-
             if(fullName == null || email == null ||
                phone == null || password == null ||
                role == null ||
@@ -92,6 +90,8 @@ public class RegisterServlet extends HttpServlet {
                 return;
 
             }
+
+            String hashpw = BCrypt.hashpw(password, BCrypt.gensalt(12));
 
             if (userDAO.emailExists(email.trim())) {
                 response.sendRedirect("register.jsp?error=email_exists");

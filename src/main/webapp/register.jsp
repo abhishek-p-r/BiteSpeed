@@ -191,7 +191,7 @@
                     <div class="alert alert-error">❌ Email coordinate is already registered on grid.</div>
                 <% } else if ("phone_exists".equals(error)) { %>
                     <div class="alert alert-error">❌ Mobile vector is already registered on grid.</div>
-                <% } else if ("registration_failed".equals(error)) { %>
+                <% } else if ("failed".equals(error) || "registration_failed".equals(error)) { %>
                     <div class="alert alert-error">❌ Registration node commit failed. Please retry.</div>
                 <% } else if ("empty_fields".equals(error)) { %>
                     <div class="alert alert-warning">⚠️ Registration fields cannot be empty.</div>
