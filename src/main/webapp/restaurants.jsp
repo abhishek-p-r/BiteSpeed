@@ -107,7 +107,7 @@ if (restCart != null) {
         <!-- Restaurants -->
     
 
-	<section class="section-pad">
+	<section class="section-pad" style="padding-top: 120px;">
 
 
 		<div class="container">
@@ -138,18 +138,11 @@ if (restCart != null) {
 
 					<div class="rcard-img">
 						<%
-							String rImg = restaurant.getImage();
-							if (rImg == null || rImg.trim().isEmpty()) {
-								rImg = "empire.png";
-							} else {
-								rImg = rImg.trim();
-								if (rImg.startsWith("images/") || rImg.startsWith("images\\")) {
-									rImg = rImg.substring(7);
-								}
-							}
-							String rImgUrl = (rImg.startsWith("http://") || rImg.startsWith("https://") || rImg.startsWith("/"))
-								? rImg
-								: request.getContextPath() + "/images/" + rImg;
+							String rImgUrl = com.tap.utility.ImageResolver.resolveRestaurantImageUrl(
+									request.getContextPath(),
+									restaurant.getRestaurantName(),
+									restaurant.getImage()
+							);
 						%>
 						<img
 							src="<%= rImgUrl %>"
@@ -186,15 +179,18 @@ if (restCart != null) {
 							<span> <%= restaurant.getCuisineType() != null ? restaurant.getCuisineType() : "Gourmet" %> </span>
 						</div>
 						
+						<div class="rcard-action">
 						<% if (restaurant.isActive()) { %>
-							<button onclick="location.href='<%=request.getContextPath()%>/menu?restaurantId=<%=restaurant.getRestaurantId()%>'">
-								View Menu & Order →
+							<button type="button" class="btn-view-menu" onclick="location.href='<%=request.getContextPath()%>/menu?restaurantId=<%=restaurant.getRestaurantId()%>'">
+								View Menu &amp; Order →
 							</button>
 						<% } else { %>
-							<button onclick="location.href='<%=request.getContextPath()%>/menu?restaurantId=<%=restaurant.getRestaurantId()%>'" style="background:rgba(255,255,255,0.08); color:#cbd5e1; border:1px solid rgba(255,255,255,0.2);">
+							<button type="button" class="btn-view-menu is-closed" onclick="location.href='<%=request.getContextPath()%>/menu?restaurantId=<%=restaurant.getRestaurantId()%>'">
 								View Menu (Closed)
 							</button>
 						<% } %>
+						</div>
+					</div>
 				</article>
 
 

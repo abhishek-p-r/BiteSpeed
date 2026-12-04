@@ -426,16 +426,16 @@ public class DBConnection {
                 }
                 if (menuCount == 0) {
                     Object[][] menus = {
-                        {restIds[0], "Mutton Biryani", "Authentic slow-cooked Dum Mutton Biryani with saffron basmati rice & raita.", 350.0, "Indian", "biryani.jpg"},
-                        {restIds[0], "Old Delhi Butter Chicken", "Charred tandoori chicken simmered in velvety makhani tomato gravy.", 380.0, "Indian", "butter_chicken.png"},
-                        {restIds[0], "Paneer Butter Masala", "Cottage cheese cubes simmered in rich creamy spiced tomato gravy.", 220.0, "Indian", "paneer_tikka.png"},
-                        {restIds[1], "Thatte Idle", "Signature plate-sized steamed South Indian rice cakes served with butter & chutneys.", 180.0, "South Indian", "1.jpg"},
-                        {restIds[1], "Idli Vada", "Soft fluffy idlis paired with crispy medu vada, sambar & coconut chutney.", 90.0, "South Indian", "masala_dosa.png"},
-                        {restIds[1], "Cold Coffee", "Chilled signature coffee blended with creamy milk and vanilla ice cream.", 120.0, "Beverages", "3.png"},
+                        {restIds[0], "Mutton Biryani", "Authentic slow-cooked Dum Mutton Biryani with saffron basmati rice & raita.", 350.0, "Indian", "2.jpg"},
+                        {restIds[0], "Old Delhi Butter Chicken", "Charred tandoori chicken simmered in velvety makhani tomato gravy.", 380.0, "Indian", "5.jpg"},
+                        {restIds[0], "Paneer Butter Masala", "Cottage cheese cubes simmered in rich creamy spiced tomato gravy.", 220.0, "Indian", "4.jpg"},
+                        {restIds[1], "Thatte Idle", "Signature plate-sized steamed South Indian rice cakes served with butter & chutneys.", 180.0, "South Indian", "7.jpg"},
+                        {restIds[1], "Idli Vada", "Soft fluffy idlis paired with crispy medu vada, sambar & coconut chutney.", 90.0, "South Indian", "7.jpg"},
+                        {restIds[1], "Cold Coffee", "Chilled signature coffee blended with creamy milk and vanilla ice cream.", 120.0, "Beverages", "10.jpg"},
                         {restIds[2], "Margherita Classica", "San Marzano tomato sauce, fior di latte mozzarella & sweet basil.", 329.0, "Italian", "margherita_pizza.png"},
-                        {restIds[2], "French Fries", "Crispy golden salted potato fries served with herbed dip.", 100.0, "Snacks", "waffle_fries.png"},
+                        {restIds[2], "French Fries", "Crispy golden salted potato fries served with herbed dip.", 100.0, "Snacks", "9.jpg"},
                         {restIds[3], "Tokyo Shoyu Ramen Bowl", "Rich slow-simmered broth, springy noodles, nori & soft-boiled egg.", 359.0, "Chinese", "ramen_bowl.png"},
-                        {restIds[4], "Chicken Burger", "Juicy grilled chicken patty burger layered with cheddar & house sauce.", 180.0, "Snacks", "burger.jpg"},
+                        {restIds[4], "Chicken Burger", "Juicy grilled chicken patty burger layered with cheddar & house sauce.", 180.0, "Snacks", "8.jpg"},
                         {restIds[4], "Warm Saffron Gulab Jamun", "Cardamom-infused milk dumplings soaked in rose sugar syrup.", 129.0, "Desserts", "gulab_jamun.png"},
                         {restIds[5], "Farmhouse Artisan Pizza", "Loaded wood-fired crust topped with mozzarella, peppers & mushrooms.", 399.0, "Italian", "pizza.jpg"}
                     };
@@ -465,6 +465,8 @@ public class DBConnection {
                 }
             }
 
+            fixMismatchedFoodImages(con);
+
             int couponCount = 0;
             try (ResultSet rsC = st.executeQuery("SELECT COUNT(*) FROM coupons")) {
                 if (rsC.next()) {
@@ -487,6 +489,41 @@ public class DBConnection {
             }
         } catch (SQLException ex) {
             System.err.println("Starter data seed warning: " + ex.getMessage());
+        }
+    }
+
+    /**
+     * Ensures stored menu image paths match dish names on existing databases.
+     */
+    private static void fixMismatchedFoodImages(Connection con) {
+        try (Statement st = con.createStatement();
+             ResultSet rs = st.executeQuery("SELECT menu_id, item_name, image_path FROM menu");
+             PreparedStatement psMenu = con.prepareStatement("UPDATE menu SET image_path=? WHERE menu_id=?");
+             PreparedStatement psItems = con.prepareStatement("UPDATE menu_items SET image=?, image_path=? WHERE menu_id=?")) {
+            while (rs.next()) {
+                int id = rs.getInt("menu_id");
+                String name = rs.getString("item_name");
+                String curImg = rs.getString("image_path");
+                String matched = ImageResolver.matchFoodFilename(name);
+                if (matched != null) {
+                    String lower = curImg == null ? "" : curImg.trim().toLowerCase();
+                    if (!lower.startsWith("http://") && !lower.startsWith("https://") && !lower.startsWith("data:")
+                            && !lower.equals(matched)) {
+                        psMenu.setString(1, matched);
+                        psMenu.setInt(2, id);
+                        psMenu.addBatch();
+
+                        psItems.setString(1, matched);
+                        psItems.setString(2, matched);
+                        psItems.setInt(3, id);
+                        psItems.addBatch();
+                    }
+                }
+            }
+            psMenu.executeBatch();
+            psItems.executeBatch();
+        } catch (SQLException ex) {
+            System.err.println("Food image sync warning: " + ex.getMessage());
         }
     }
 

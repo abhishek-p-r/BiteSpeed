@@ -375,17 +375,16 @@
                                                 }
                                             }
                                         } catch (Exception e) {}
-                                        if (itemImg.startsWith("images/") || itemImg.startsWith("images\\")) {
-                                            itemImg = itemImg.substring(7);
-                                        }
-                                        String itemImgUrl = (itemImg.startsWith("http://") || itemImg.startsWith("https://") || itemImg.startsWith("/"))
-                                            ? itemImg
-                                            : request.getContextPath() + "/images/" + itemImg;
+                                        String itemImgUrl = com.tap.utility.ImageResolver.resolveFoodImageUrl(
+                                            request.getContextPath(),
+                                            itemName,
+                                            itemImg
+                                        );
                             %>
                                 <tr>
                                     <td>
                                         <div class="receipt-item-cell">
-                                            <img src="<%= itemImgUrl %>" alt="<%= itemName %>" class="receipt-item-img" onerror="this.src='<%=request.getContextPath()%>/images/1.jpg';">
+                                            <img src="<%= itemImgUrl %>" alt="<%= itemName %>" class="receipt-item-img" onerror="this.src='<%=request.getContextPath()%>/images/indian_thali.png';">
                                             <span><%= itemName %></span>
                                         </div>
                                     </td>

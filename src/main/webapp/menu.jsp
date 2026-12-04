@@ -240,31 +240,37 @@
 
 												<main class="menu-main">
 
-													<% if(restaurant !=null){ %>
-														.
+													<% boolean isAllMenusView = (restaurant == null);
+													   String headerTitle = isAllMenusView ? "All Gourmet Dishes" : restaurant.getRestaurantName();
+													   String headerCuisine = isAllMenusView ? "Curated Bites From All Partner Kitchens" : restaurant.getCuisineType();
+													   String headerMeta = isAllMenusView ? "⭐ 4.7+ Avg Rating | Nationwide Delivery" : ("⭐ " + restaurant.getRating() + " | " + restaurant.getAddress());
+													   boolean canOrderMenu = isAllMenusView || restaurant.isActive();
+													%>
 														<section class="menu-header">
 
 															<div class="menu-header-content">
 
 																<h1>
-																	<%=restaurant.getRestaurantName()%>
+																	<%=headerTitle%>
+																	<% if (!isAllMenusView) { %>
 																	<span style="font-size:0.85rem; padding:4px 12px; border-radius:20px; vertical-align:middle; margin-left:10px; font-weight:700; <%= restaurant.isActive() ? "background:rgba(34,197,94,0.2); color:#22c55e; border:1px solid #22c55e;" : "background:rgba(239,68,68,0.2); color:#ef4444; border:1px solid #ef4444;" %>">
 																		<%= restaurant.isActive() ? "🟢 OPEN FOR ORDERS" : "🔴 INACTIVE / CLOSED" %>
 																	</span>
+																	<% } %>
 																</h1>
 																<p class="cuisine-type">
-																	<%=restaurant.getCuisineType()%>
+																	<%=headerCuisine%>
 																</p>
 
 																<p class="meta">
-																	⭐ <%=restaurant.getRating()%> | <%=restaurant.getAddress()%>
+																	<%=headerMeta%>
 																</p>
 
 															</div>
 
 														</section>
 
-														<% if (!restaurant.isActive()) { %>
+														<% if (!canOrderMenu) { %>
 															<div style="background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #ef4444; padding: 16px 22px; border-radius: 12px; margin: 20px auto; max-width:1200px; display: flex; align-items: center; gap: 14px; font-weight: 600; box-shadow: 0 4px 20px rgba(239, 68, 68, 0.2);">
 																<span style="font-size:1.6rem;">🔴</span>
 																<div>
@@ -278,22 +284,12 @@
 
 															<% if(menuList != null && !menuList.isEmpty()){
 																for(Menu menu : menuList){ 
-																	String rawImg = menu.getImage();
-																	String cImgUrl = request.getContextPath() + "/images/food1.jpg";
-																	if (rawImg != null && !rawImg.trim().isEmpty()) {
-																		rawImg = rawImg.trim();
-																		if (rawImg.startsWith("http://") || rawImg.startsWith("https://") || rawImg.startsWith("data:")) {
-																			cImgUrl = rawImg;
-																		} else if (rawImg.startsWith("/")) {
-																			cImgUrl = request.getContextPath() + rawImg;
-																		} else if (rawImg.startsWith("../images/")) {
-																			cImgUrl = request.getContextPath() + "/images/" + rawImg.substring(10);
-																		} else if (rawImg.startsWith("images/") || rawImg.startsWith("images\\")) {
-																			cImgUrl = request.getContextPath() + "/" + rawImg;
-																		} else {
-																			cImgUrl = request.getContextPath() + "/images/" + rawImg;
-																		}
-																	}
+																	String cImgUrl = com.tap.utility.ImageResolver.resolveFoodImageUrl(
+																			request.getContextPath(),
+																			menu.getItemName(),
+																			menu.getImage()
+																	);
+																	int itemRestId = isAllMenusView ? menu.getRestaurantId() : restaurant.getRestaurantId();
 															%>
 
 																<% boolean isBestSeller = topSellingMenuIds != null && topSellingMenuIds.contains(menu.getMenuId()); %>
@@ -306,7 +302,7 @@
 
 																		<img src="<%= cImgUrl %>"
 																			alt="<%=menu.getItemName()%>"
-																			onerror="this.src='<%=request.getContextPath()%>/images/1.jpg';">
+																			onerror="this.src='<%=request.getContextPath()%>/images/indian_thali.png';">
 
 																	</div>
 
@@ -339,7 +335,7 @@
 																			int cartQty=(existingItem !=null) ?
 																			existingItem.getQuantity() : 0; %>
 																			
-																			<% if (restaurant.isActive()) { %>
+																			<% if (canOrderMenu) { %>
 																				<form
 																					action="<%=request.getContextPath()%>/cart"
 																					method="post"
@@ -347,7 +343,7 @@
 																					<input type="hidden" name="itemId"
 																						value="<%=menu.getMenuId()%>">
 																					<input type="hidden" name="restaurantId"
-																						value="<%=restaurant.getRestaurantId()%>">
+																						value="<%=itemRestId%>">
 
 																					<% if (cartQty==0) { %>
 																						<input type="hidden" name="action"
@@ -405,23 +401,6 @@
 
 
 														</section>
-
-
-
-														<% } else{ %>
-
-
-															<div class="error-hub">
-
-
-
-																<h3>Restaurant Not Found</h3>
-
-
-
-															</div>
-
-															<% } %>
 
 												</main>
 

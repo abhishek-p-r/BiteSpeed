@@ -263,21 +263,14 @@ if (cart != null) {
 
 
 					<%
-						String cImg = item.getImagePath();
-						if (cImg == null || cImg.trim().isEmpty()) {
-							cImg = "1.jpg";
-						} else {
-							cImg = cImg.trim();
-							if (cImg.startsWith("images/") || cImg.startsWith("images\\")) {
-								cImg = cImg.substring(7);
-							}
-						}
-						String cImgUrl = (cImg.startsWith("http://") || cImg.startsWith("https://") || cImg.startsWith("/"))
-							? cImg
-							: request.getContextPath() + "/images/" + cImg;
+						String cImgUrl = com.tap.utility.ImageResolver.resolveFoodImageUrl(
+								request.getContextPath(),
+								item.getName(),
+								item.getImagePath()
+						);
 					%>
 					<img src="<%=cImgUrl%>" alt="<%=item.getName()%>"
-						onerror="this.src='<%=request.getContextPath()%>/images/1.jpg';">
+						onerror="this.src='<%=request.getContextPath()%>/images/indian_thali.png';">
 
 
 

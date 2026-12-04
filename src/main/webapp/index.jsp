@@ -1065,30 +1065,6 @@ if (typeof window.setDish !== "function") {
                           Our community's highest-rated dining spots — chosen for outstanding
                           quality, speed, and exceptional taste.
                         </p>
-                  <div class="rcards">
-
-    <article class="rcard">
-        <div class="rcard-body">
-            <h3>Empire Restaurant</h3>
-            <p>North Indian Cuisine</p>
-        </div>
-    </article>
-
-    <article class="rcard">
-        <div class="rcard-body">
-            <h3>Udupi Garden</h3>
-            <p>South Indian Cuisine</p>
-        </div>
-    </article>
-
-    <article class="rcard">
-        <div class="rcard-body">
-            <h3>Pizza Hub</h3>
-            <p>Italian Cuisine</p>
-        </div>
-    </article>
-
-</div>
                         <%
 application.log("HOMEPAGE DEBUG: Before restaurant DAO");
 List<Restaurant> dbRestaurants = null;
@@ -1116,18 +1092,11 @@ try {
                             %>
                             <article class="rcard reveal">
                               <%
-                                String rImg = restaurant.getImage();
-                                if (rImg == null || rImg.trim().isEmpty()) {
-                                    rImg = "restaurant1.jpg";
-                                } else {
-                                    rImg = rImg.trim();
-                                    if (rImg.startsWith("images/") || rImg.startsWith("images\\")) {
-                                        rImg = rImg.substring(7);
-                                    }
-                                }
-                                String rImgUrl = (rImg.startsWith("http://") || rImg.startsWith("https://") || rImg.startsWith("/"))
-                                    ? rImg
-                                    : request.getContextPath() + "/images/" + rImg;
+                                String rImgUrl = com.tap.utility.ImageResolver.resolveRestaurantImageUrl(
+                                    request.getContextPath(),
+                                    restaurant.getRestaurantName(),
+                                    restaurant.getImage()
+                                );
                               %>
                               <div class="rcard-img">
                                 <img src="<%= rImgUrl %>"
@@ -1155,9 +1124,9 @@ try {
                                 </p>
 
                                 <div class="rcard-action">
-                                  <button class="btn-view-menu"
+                                  <button type="button" class="btn-view-menu"
                                     onclick="location.href='<%= request.getContextPath() %>/menu?restaurantId=<%= restaurant.getRestaurantId() %>'">
-                                    View Menu
+                                    View Menu &amp; Order →
                                   </button>
                                 </div>
                               </div>
@@ -1242,23 +1211,16 @@ try {
                             <article class="fcard reveal" data-cat="<%= cuisineCat %>" style="cursor: pointer;"
                               onclick="location.href='<%= request.getContextPath() %>/menu?restaurantId=<%= m.getRestaurantId() %>'">
                               <%
-                                String mImg = m.getImage();
-                                if (mImg == null || mImg.trim().isEmpty()) {
-                                    mImg = "1.jpg";
-                                } else {
-                                    mImg = mImg.trim();
-                                    if (mImg.startsWith("images/") || mImg.startsWith("images\\")) {
-                                        mImg = mImg.substring(7);
-                                    }
-                                }
-                                String mImgUrl = (mImg.startsWith("http://") || mImg.startsWith("https://") || mImg.startsWith("/"))
-                                    ? mImg
-                                    : request.getContextPath() + "/images/" + mImg;
+                                String mImgUrl = com.tap.utility.ImageResolver.resolveFoodImageUrl(
+                                    request.getContextPath(),
+                                    m.getItemName(),
+                                    m.getImage()
+                                );
                               %>
                               <div class="fcard-img">
                                 <img src="<%= mImgUrl %>"
                                   alt="<%= m.getItemName() %>"
-                                  onerror="this.src='<%= request.getContextPath() %>/images/1.jpg';">
+                                  onerror="this.src='<%= request.getContextPath() %>/images/indian_thali.png';">
                                 <div class="flike" onclick="event.stopPropagation(); toggleLike(this)">♡</div>
                               </div>
                               <div class="fcard-body">
