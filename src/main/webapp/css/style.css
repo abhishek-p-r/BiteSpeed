@@ -4910,3 +4910,124 @@ body.no-banner header {
     min-width: 0 !important;
   }
 }
+
+/* Desktop header anti-wrap lock & highlighted Logout across all pages */
+@media (min-width: 961px) {
+  #hdr {
+    padding: 0 clamp(14px, 2.2vw, 36px) !important;
+    gap: 14px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  #hdr .logo {
+    font-size: clamp(1.28rem, 1.5vw, 1.65rem) !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  #hdr nav {
+    gap: clamp(0.75rem, 1.3vw, 1.65rem) !important;
+    flex-wrap: nowrap !important;
+    min-width: 0 !important;
+  }
+
+  #hdr.admin-hdr nav {
+    gap: clamp(0.55rem, 1vw, 1.2rem) !important;
+  }
+
+  #hdr nav a {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 0.82rem !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  #hdr.admin-hdr nav a {
+    font-size: 0.78rem !important;
+    letter-spacing: 0.05em !important;
+  }
+
+  #hdr .hactions {
+    gap: 0.65rem !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  #hdr .auth-header-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+  }
+
+  #hdr .user-greeting {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-right: 4px !important;
+    font-size: 0.84rem;
+  }
+
+  #hdr .auth-btn {
+    padding: 0 12px !important;
+    height: 34px !important;
+    line-height: 32px !important;
+    font-size: 0.82rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 961px) {
+  #hdr .user-greeting {
+    display: none !important;
+  }
+
+  #hdr.admin-hdr nav a {
+    font-size: 0.74rem !important;
+    letter-spacing: 0.03em !important;
+  }
+
+  #hdr .auth-btn {
+    padding: 0 10px !important;
+    font-size: 0.78rem !important;
+  }
+}
+
+.auth-btn-logout,
+.mnav a.mnav-logout {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(225, 29, 72, 0.16)) !important;
+  border: 1.5px solid rgba(248, 113, 113, 0.7) !important;
+  color: #fecaca !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.22);
+}
+
+.auth-btn-logout:hover,
+.mnav a.mnav-logout:hover {
+  background: linear-gradient(135deg, #ef4444, #e11d48) !important;
+  border-color: #fca5a5 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.42) !important;
+  transform: translateY(-1px);
+}
+
+html[data-theme="light"] .auth-btn-logout,
+body.light-theme .auth-btn-logout,
+html[data-theme="light"] .mnav a.mnav-logout,
+body.light-theme .mnav a.mnav-logout {
+  background: rgba(220, 38, 38, 0.12) !important;
+  border-color: rgba(220, 38, 38, 0.6) !important;
+  color: #b91c1c !important;
+}
+
+html[data-theme="light"] .auth-btn-logout:hover,
+body.light-theme .auth-btn-logout:hover,
+html[data-theme="light"] .mnav a.mnav-logout:hover,
+body.light-theme .mnav a.mnav-logout:hover {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+}

@@ -64,20 +64,20 @@
             </button>
             <div id="auth-header-container" class="auth-header-container">
                 <% if (navUser != null) { %>
-                    <span class="user-greeting" style="color:var(--text-glow); font-weight:500; margin-right:12px;">Hi, <%= navUser.getFullName() %></span>
-                    <a href="<%=ctx%>/profile.jsp" class="auth-btn <%= "profile".equals(activeNav) ? "active" : "" %>" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 14px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Profile</a>
+                    <span class="user-greeting">Hi, <%= navUser.getFullName() %></span>
+                    <a href="<%=ctx%>/profile.jsp" class="auth-btn <%= "profile".equals(activeNav) ? "active" : "" %>">Profile</a>
                     <% if (!"delivery".equals(navContext)) { %>
-                        <a href="<%=ctx%>/orders.jsp" class="auth-btn <%= "orders".equals(activeNav) ? "active" : "" %>" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 14px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Orders</a>
+                        <a href="<%=ctx%>/orders.jsp" class="auth-btn <%= "orders".equals(activeNav) ? "active" : "" %>">Orders</a>
                     <% } %>
                     <% if (navIsAdmin) { %>
-                        <a href="<%=ctx%>/admin/dashboard.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 14px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;"><%= navIsSuperAdmin ? "Admin" : "Restaurant Portal" %></a>
+                        <a href="<%=ctx%>/admin/dashboard.jsp" class="auth-btn"><%= navIsSuperAdmin ? "Admin" : "Restaurant Portal" %></a>
                     <% } else if (navIsDelivery && !"delivery".equals(navContext)) { %>
-                        <a href="<%=ctx%>/delivery/dashboard.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 14px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Delivery Portal</a>
+                        <a href="<%=ctx%>/delivery/dashboard.jsp" class="auth-btn">Delivery Portal</a>
                     <% } %>
-                    <a href="<%=ctx%>/logout" class="auth-btn" style="text-decoration:none; display:inline-block; line-height:36px; height:36px; padding:0 14px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Logout</a>
+                    <a href="<%=ctx%>/logout" class="auth-btn auth-btn-logout">Logout</a>
                 <% } else { %>
-                    <a href="<%=ctx%>/login.jsp" class="auth-btn <%= "login".equals(activeNav) ? "active" : "" %>" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 14px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px; text-align:center;">Sign In</a>
-                    <a href="<%=ctx%>/register.jsp" class="auth-btn <%= "register".equals(activeNav) ? "active" : "" %>" style="text-decoration:none; display:inline-block; line-height:36px; height:36px; padding:0 14px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px; text-align:center;">Sign Up</a>
+                    <a href="<%=ctx%>/login.jsp" class="auth-btn <%= "login".equals(activeNav) ? "active" : "" %>">Sign In</a>
+                    <a href="<%=ctx%>/register.jsp" class="auth-btn <%= "register".equals(activeNav) ? "active" : "" %>">Sign Up</a>
                 <% } %>
             </div>
             <% if (!"delivery".equals(navContext)) { %>

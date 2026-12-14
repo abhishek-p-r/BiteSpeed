@@ -49,10 +49,10 @@
                 </svg>
             </button>
             <div id="auth-header-container" class="auth-header-container">
-                <span class="user-greeting" style="color:var(--gold); font-weight:500; margin-right:12px;"><%= adminNavIsSuper ? "Admin: " : "Partner: " %><%= adminNavUser != null ? adminNavUser.getFullName() : "Operator" %></span>
-                <a href="<%=ctx%>/admin/loginHistory.jsp" class="auth-btn <%= "loginHistory".equals(activeNav) ? "active" : "" %>" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 12px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:13px;">Logs</a>
-                <a href="<%=ctx%>/profile.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 12px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:13px;">Profile</a>
-                <a href="<%=ctx%>/logout" class="auth-btn" style="text-decoration:none; display:inline-block; line-height:36px; height:36px; padding:0 12px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:13px;">Logout</a>
+                <span class="user-greeting" style="color:var(--gold);"><%= adminNavIsSuper ? "Admin: " : "Partner: " %><%= adminNavUser != null ? adminNavUser.getFullName() : "Operator" %></span>
+                <a href="<%=ctx%>/admin/loginHistory.jsp" class="auth-btn <%= "loginHistory".equals(activeNav) ? "active" : "" %>">Logs</a>
+                <a href="<%=ctx%>/profile.jsp" class="auth-btn">Profile</a>
+                <a href="<%=ctx%>/logout" class="auth-btn auth-btn-logout">Logout</a>
             </div>
             <button class="hamburger" id="hbg" type="button" onclick="toggleMnav()" aria-label="Toggle Navigation Menu" aria-expanded="false">
                 <span></span><span></span><span></span>

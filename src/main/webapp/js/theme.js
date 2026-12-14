@@ -163,13 +163,14 @@
       mnav.appendChild(divider);
 
       authLinks.forEach(link => {
+        const isLogout = link.classList.contains("auth-btn-logout") || /logout/i.test(link.getAttribute("href") || "");
         appendDrawerLink(
           mnav,
           seenHrefs,
           link.getAttribute("href"),
           link.textContent.trim(),
           link.classList.contains("active"),
-          "mnav-auth"
+          isLogout ? "mnav-auth mnav-logout" : "mnav-auth"
         );
       });
     }
@@ -294,8 +295,8 @@
 
   function ensureFavicon() {
     const ctx = resolveBasePath();
-    const pngHref = ctx + "/images/favicon.png?v=20261214e";
-    const icoHref = ctx + "/favicon.ico?v=20261214e";
+    const pngHref = ctx + "/images/favicon.png?v=20261214f";
+    const icoHref = ctx + "/favicon.ico?v=20261214f";
     let iconLink = document.querySelector('link[rel="icon"]');
     if (!iconLink) {
       iconLink = document.createElement("link");
