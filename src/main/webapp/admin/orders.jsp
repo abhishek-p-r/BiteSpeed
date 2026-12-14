@@ -83,7 +83,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="<%=request.getContextPath()%>/js/theme.js"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Logistics Registry — BiteSpeed Admin</title>
@@ -91,7 +91,7 @@
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/layout.css?v=20261214c">
     
     <style>
         body {

@@ -35,13 +35,13 @@
     <title>Operator Registration — BiteSpeed</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     
-    <script src="<%=request.getContextPath()%>/js/theme.js"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/variables.css">
     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/base.css">
     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/components.css">
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/layout.css">
+    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/layout.css?v=20261214c">
     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/auth.css">
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/style.css">
+    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/style.css?v=20261214c">
 
     <style>
         .auth-page-container {

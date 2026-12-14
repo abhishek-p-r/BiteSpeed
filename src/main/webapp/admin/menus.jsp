@@ -73,12 +73,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="<%=request.getContextPath()%>/js/theme.js"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Resto-Menu Items — BiteSpeed Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css?v=20261214c">
     <style>
         body { background-color: #0b0f17; color: #ecf0f1; font-family: 'Outfit', sans-serif; padding: 30px 20px; margin: 0; }
         .admin-card { background: rgba(16, 24, 40, 0.75); border: 1px solid rgba(0, 240, 255, 0.2); padding: 30px; border-radius: 14px; box-shadow: 0 10px 35px rgba(0,0,0,0.6); max-width: 1200px; margin: 0 auto; }

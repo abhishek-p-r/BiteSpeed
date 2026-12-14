@@ -709,26 +709,40 @@ footer {
 ══════════════════════════════════════════════ */
 
 @media (max-width: 960px) {
-  nav             { display: none; }
-  .hamburger      { display: flex; }
+  nav             { display: none !important; }
+  .hamburger, #hbg{ display: flex !important; flex-shrink: 0 !important; }
 
-  #hdr {
-    padding: 0.75rem 1rem;
-    flex-wrap: nowrap;
-    gap: 0.5rem;
-    max-width: 100%;
+  #hdr, header {
+    height: 64px !important;
+    padding: 0 14px !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    max-width: 100% !important;
     z-index: 1000 !important;
   }
 
+  #hdr .logo, header .logo {
+    font-size: 1.35rem !important;
+    gap: 7px !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+
   .hactions {
-    flex-wrap: nowrap;
-    justify-content: flex-end;
-    gap: 0.6rem;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    flex: 0 1 auto !important;
     max-width: 100%;
     min-width: 0;
   }
 
-  .auth-header-container {
+  .auth-header-container,
+  #auth-header-container {
     display: none !important;
   }
 

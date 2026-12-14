@@ -46,7 +46,7 @@
 											<html lang="en">
 
 											<head>
-												<script src="<%=request.getContextPath()%>/js/theme.js"></script>
+												<script src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
 
 												<meta charset="UTF-8">
 
@@ -67,11 +67,11 @@
 												<link rel="stylesheet"
 													href="<%=request.getContextPath()%>/css/components.css">
 												<link rel="stylesheet"
-													href="<%=request.getContextPath()%>/css/layout.css">
+													href="<%=request.getContextPath()%>/css/layout.css?v=20261214c">
 												<link rel="stylesheet"
-													href="<%=request.getContextPath()%>/css/menu.css">
+													href="<%=request.getContextPath()%>/css/menu.css?v=20261214c">
 												<link rel="stylesheet"
-													href="<%=request.getContextPath()%>/css/style.css">
+													href="<%=request.getContextPath()%>/css/style.css?v=20261214c">
 
 												<style>
 													.menu-main {

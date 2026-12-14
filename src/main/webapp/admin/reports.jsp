@@ -540,7 +540,7 @@
 
                                                                                                             <head>
                                                                                                                 <script
-                                                                                                                    src="<%=request.getContextPath()%>/js/theme.js"></script>
+                                                                                                                    src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
                                                                                                                 <meta
                                                                                                                     charset="UTF-8">
                                                                                                                 <meta
@@ -558,7 +558,7 @@
                                                                                                                     rel="stylesheet">
                                                                                                                 <link
                                                                                                                     rel="stylesheet"
-                                                                                                                    href="../css/style.css">
+                                                                                                                    href="../css/style.css?v=20261214c">
                                                                                                                 <script
                                                                                                                     src="https://cdn.jsdelivr.net/npm/chart.js"></script>
                                                                                                                 <style>

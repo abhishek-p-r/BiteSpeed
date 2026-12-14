@@ -76,7 +76,9 @@
       }
     }
     hbg.setAttribute("aria-expanded", "false");
-    hbg.onclick = window.toggleMnav;
+    if (!hbg.getAttribute("onclick")) {
+      hbg.addEventListener("click", () => window.toggleMnav());
+    }
     return hbg;
   }
 
@@ -162,6 +164,11 @@
 
   // Insert theme toggle button and mobile menu dynamically once DOM is loaded
   window.addEventListener("DOMContentLoaded", () => {
+    // 0. Ensure header aligns to top: 0 when no promo banner exists
+    if (!document.getElementById("promo-banner")) {
+      document.body.classList.add("no-banner");
+    }
+
     // 1. Insert Theme Toggle
     if (!document.getElementById("theme-toggle")) {
       const toggleHTML = `

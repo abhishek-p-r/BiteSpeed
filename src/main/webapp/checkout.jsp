@@ -25,7 +25,7 @@
                         <html lang="en">
 
                         <head>
-                            <script src="<%=request.getContextPath()%>/js/theme.js"></script>
+                            <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
                             <meta charset="UTF-8">
                             <meta name="viewport" content="width=device-width, initial-scale=1.0">
                             <title>Checkout Delivery — BiteSpeed</title>
@@ -35,9 +35,9 @@
                             <link rel="stylesheet" href="<%=request.getContextPath()%>/css/variables.css">
                             <link rel="stylesheet" href="<%=request.getContextPath()%>/css/base.css">
                             <link rel="stylesheet" href="<%=request.getContextPath()%>/css/components.css">
-                            <link rel="stylesheet" href="<%=request.getContextPath()%>/css/layout.css">
-                            <link rel="stylesheet" href="<%=request.getContextPath()%>/css/checkout.css">
-                            <link rel="stylesheet" href="<%=request.getContextPath()%>/css/style.css">
+                            <link rel="stylesheet" href="<%=request.getContextPath()%>/css/layout.css?v=20261214c">
+                            <link rel="stylesheet" href="<%=request.getContextPath()%>/css/checkout.css?v=20261214c">
+                            <link rel="stylesheet" href="<%=request.getContextPath()%>/css/style.css?v=20261214c">
                             <style>
                                 .checkout-main {
                                     margin-top: 120px !important;
