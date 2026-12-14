@@ -175,3 +175,23 @@
         transform: translateY(0);
     }
 }
+
+@media (max-width: 768px) {
+    .resto-main {
+        margin: 24px auto;
+        padding: 0 14px;
+    }
+
+    .resto-hero h1 {
+        font-size: 2rem;
+    }
+
+    .resto-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .resto-info {
+        padding: 18px;
+    }
+}

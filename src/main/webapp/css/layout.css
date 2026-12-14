@@ -691,6 +691,30 @@ footer {
   nav             { display: none; }
   .hamburger      { display: flex; }
 
+  #hdr {
+    padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: 100%;
+  }
+
+  .hactions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .auth-header-container {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    max-width: 100%;
+  }
+
   .hero {
     flex-direction: column;
     padding: 7rem 1.5rem 4rem;
@@ -710,7 +734,18 @@ footer {
 }
 
 @media (max-width: 600px) {
-  #hdr        { padding: 1rem 1.2rem; }
+  #hdr        { padding: 0.65rem 0.85rem; }
+  .logo       { font-size: 1.35rem; }
+  .auth-header-container .user-greeting { display: none; }
+  .auth-header-container .auth-btn {
+    margin-right: 0 !important;
+    padding: 0 10px !important;
+    height: 32px !important;
+    line-height: 30px !important;
+    font-size: 12px !important;
+  }
+  .cart-btn   { padding: 0.45rem 0.85rem !important; font-size: 0.8rem !important; }
+  .theme-btn  { width: 34px; height: 34px; }
   .hero       { padding: 6rem 1.2rem 3rem; }
   .section-pad{ padding: 4rem 0; }
   .fgrid      { grid-template-columns: 1fr; gap: 2rem; }

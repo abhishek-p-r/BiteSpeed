@@ -53,3 +53,20 @@ body.centered-card-body {
     color: #0b0f17;
     box-shadow: 0 0 15px rgba(212, 168, 83, 0.4);
 }
+
+@media (max-width: 600px) {
+    body.centered-card-body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        padding: 16px;
+    }
+
+    .info-card,
+    .admin-card {
+        width: calc(100% - 28px);
+        margin-left: auto;
+        margin-right: auto;
+        padding: 24px 18px;
+    }
+}

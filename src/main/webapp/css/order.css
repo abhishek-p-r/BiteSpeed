@@ -214,6 +214,37 @@
     justify-content: center;
 }
 
+@media (max-width: 600px) {
+    .orders-main,
+    .order-success-main {
+        margin: 115px auto 32px auto;
+        padding: 0 14px;
+    }
+
+    .orders-main h1 {
+        font-size: 1.9rem;
+    }
+
+    .orders-table-wrapper {
+        padding: 14px;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 12px 10px;
+        font-size: 0.82rem;
+    }
+
+    .success-card {
+        margin: 24px auto;
+        padding: 30px 18px;
+    }
+
+    .success-card h1 {
+        font-size: 1.75rem;
+    }
+}
+
 @media (max-width: 500px) {
     .success-actions {
         flex-direction: column;

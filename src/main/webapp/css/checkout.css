@@ -251,3 +251,36 @@
         transform: translateY(0);
     }
 }
+
+@media (max-width: 600px) {
+    .checkout-main,
+    .payment-main {
+        margin: 115px auto 32px auto;
+        padding: 0 14px;
+    }
+
+    .checkout-main h1,
+    .payment-main h1 {
+        font-size: 1.9rem;
+    }
+
+    .checkout-card,
+    .payment-card,
+    .bill-summary-card {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .detail-row {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .detail-row .label {
+        min-width: 0;
+    }
+
+    .detail-row .value {
+        text-align: left;
+    }
+}

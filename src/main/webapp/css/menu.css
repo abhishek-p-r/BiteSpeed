@@ -189,3 +189,29 @@
         transform: translateY(0);
     }
 }
+
+@media (max-width: 768px) {
+    .menu-main {
+        margin: 115px auto 32px auto;
+        padding: 0 14px;
+    }
+
+    .menu-header-content h1 {
+        font-size: 2rem;
+        word-break: break-word;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .menu-info {
+        padding: 18px;
+    }
+
+    .menu-title-row {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
