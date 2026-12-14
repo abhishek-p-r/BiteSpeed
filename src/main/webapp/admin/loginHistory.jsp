@@ -41,14 +41,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214e"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
+    <link rel="shortcut icon" href="<%=request.getContextPath()%>/favicon.ico?v=20261214e">
+    <link rel="apple-touch-icon" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
     <title>Security Audit Log — BiteSpeed Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/layout.css?v=20261214d">
-    <link rel="stylesheet" href="../css/style.css?v=20261214d">
+    <link rel="stylesheet" href="../css/layout.css?v=20261214e">
+    <link rel="stylesheet" href="../css/style.css?v=20261214e">
     <style>
         body {
             background-color: var(--black);
@@ -212,10 +215,6 @@
     <div class="dashboard-container">
         <div class="header-actions">
             <h1>Security Audit Log</h1>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <a href="dashboard.jsp" class="btn-action">← Back to Dashboard</a>
-                <a href="../index.jsp" class="btn-action" style="border-color:var(--gold,#d4a853); color:var(--gold,#d4a853);">🏠 Return to Main Website</a>
-            </div>
         </div>
 
         <div class="audit-card">

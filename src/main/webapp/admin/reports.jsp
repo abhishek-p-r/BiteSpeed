@@ -540,12 +540,15 @@
 
                                                                                                             <head>
                                                                                                                 <script
-                                                                                                                    src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
+                                                                                                                    src="<%=request.getContextPath()%>/js/theme.js?v=20261214e"></script>
                                                                                                                 <meta
                                                                                                                     charset="UTF-8">
                                                                                                                 <meta
                                                                                                                     name="viewport"
                                                                                                                     content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
+    <link rel="shortcut icon" href="<%=request.getContextPath()%>/favicon.ico?v=20261214e">
+    <link rel="apple-touch-icon" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
                                                                                                                 <title>
                                                                                                                     <%= reportsPageTitle
                                                                                                                         %>
@@ -559,8 +562,8 @@
                                                                                                                 <link
                                                                                                                     rel="stylesheet"
                                                                                                                     href="../css/variables.css">
-<link rel="stylesheet" href="../css/layout.css?v=20261214d">
-<link rel="stylesheet" href="../css/style.css?v=20261214d">
+<link rel="stylesheet" href="../css/layout.css?v=20261214e">
+<link rel="stylesheet" href="../css/style.css?v=20261214e">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 body {
@@ -741,13 +744,6 @@ body {
                                                                                                                             <%= reportsHeading
                                                                                                                                 %>
                                                                                                                         </h1>
-                                                                                                                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                                                                                                             <a href="dashboard.jsp" class="btn-action">← Dashboard</a>
-                                                                                                                             <a href="menus.jsp" class="btn-action">🍔 Menus</a>
-                                                                                                                             <a href="orders.jsp" class="btn-action">📦 Orders</a>
-                                                                                                                             <a href="payments.jsp" class="btn-action">💳 Payments</a>
-                                                                                                                             <a href="../index.jsp" class="btn-action" style="border-color:var(--gold,#d4a853); color:var(--gold,#d4a853);">🏠 Main Website</a>
-                                                                                                                         </div>
                                                                                                                     </div>
 
                                                                                                                     <% if (isSuperAdmin) { %>

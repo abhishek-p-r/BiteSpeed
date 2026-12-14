@@ -83,15 +83,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214e"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
+    <link rel="shortcut icon" href="<%=request.getContextPath()%>/favicon.ico?v=20261214e">
+    <link rel="apple-touch-icon" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
     <title>Order Logistics Registry — BiteSpeed Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/layout.css?v=20261214d">
+    <link rel="stylesheet" href="../css/layout.css?v=20261214e">
     
     <style>
         body {
@@ -296,7 +299,6 @@
                         <% } } %>
                     </select>
                 <% } %>
-                <a href="dashboard.jsp" class="nav-btn">← Back to Portal</a>
             </div>
         </div>
 

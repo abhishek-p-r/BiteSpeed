@@ -19,15 +19,16 @@
                   <html lang="en">
 
                   <head>
-                    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d" charset="UTF-8"></script>
+                    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214e" charset="UTF-8"></script>
                     <meta charset="UTF-8" />
                     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
                     <title>BiteSpeed — Luxury Food Delivery</title>
                     <link
                       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
                       rel="stylesheet" />
-<link rel="icon" type="image/x-icon"
-      href="${pageContext.request.contextPath}/favicon.ico">
+<link rel="icon" type="image/png" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
+<link rel="shortcut icon" href="<%=request.getContextPath()%>/favicon.ico?v=20261214e">
+<link rel="apple-touch-icon" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
                     <meta name="description"
                       content="BiteSpeed — Luxury food delivery from handpicked restaurants. 30-minute delivery guarantee across India." />
                     <meta property="og:title" content="BiteSpeed — Luxury Food Delivery" />
@@ -36,9 +37,9 @@
                     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/variables.css">
                     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/base.css">
                     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/components.css">
-                    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/layout.css?v=20261214d">
+                    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/layout.css?v=20261214e">
                     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/auth.css">
-                    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/style.css?v=20261214d">
+                    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/style.css?v=20261214e">
 
 <script>
     window.contextPath = "<%= request.getContextPath() %>";

@@ -66,16 +66,19 @@
                                     <html lang="en">
 
                                     <head>
-                                        <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
+                                        <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214e"></script>
                                         <meta charset="UTF-8">
                                         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
+    <link rel="shortcut icon" href="<%=request.getContextPath()%>/favicon.ico?v=20261214e">
+    <link rel="apple-touch-icon" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
                                         <title>Financial Payments Registry — BiteSpeed Admin</title>
                                         <link
                                             href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
                                             rel="stylesheet">
                                         <link rel="stylesheet" href="../css/variables.css">
-                                        <link rel="stylesheet" href="../css/layout.css?v=20261214d">
-                                        <link rel="stylesheet" href="../css/style.css?v=20261214d">
+                                        <link rel="stylesheet" href="../css/layout.css?v=20261214e">
+                                        <link rel="stylesheet" href="../css/style.css?v=20261214e">
                                         <style>
                                             body {
                                                 background-color: #0b0f17;
@@ -190,10 +193,6 @@
                                          </jsp:include>
                                          <div class="admin-page-shell">
                                          <div class="admin-card">
-                                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
-                                                 <a href="dashboard.jsp" class="btn-back" style="margin:0;">← Back to Dashboard</a>
-                                                 <a href="../index.jsp" class="btn-back" style="margin:0; color:var(--gold,#d4a853);">🏠 Return to Main Website</a>
-                                             </div>
                                             <div class="header-bar">
                                                 <h1>Financial Payments Registry</h1>
                                                 <a href="reports.jsp" class="tab-btn active"

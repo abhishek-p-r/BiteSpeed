@@ -71,14 +71,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214e"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
+    <link rel="shortcut icon" href="<%=request.getContextPath()%>/favicon.ico?v=20261214e">
+    <link rel="apple-touch-icon" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
     <title>Add Resto-Dish Item — BiteSpeed Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/layout.css?v=20261214d">
-    <link rel="stylesheet" href="../css/style.css?v=20261214d">
+    <link rel="stylesheet" href="../css/layout.css?v=20261214e">
+    <link rel="stylesheet" href="../css/style.css?v=20261214e">
     <style>
         body { background-color: #0b0f17; color: #ecf0f1; font-family: 'Outfit', sans-serif; margin: 0; padding: 0; }
         .admin-card { background: rgba(16, 24, 40, 0.85); border: 1px solid rgba(0, 240, 255, 0.25); padding: 35px; border-radius: 14px; max-width: 650px; margin: 0 auto; box-shadow: 0 10px 35px rgba(0,0,0,0.6); }
@@ -126,8 +129,6 @@
     </jsp:include>
     <div class="admin-page-shell">
     <div class="admin-card">
-        <a href="menus.jsp" class="btn-back">← Back to Menu Cards</a>
-        
         <% if (success) { %>
             <div class="success-card">
                 <div class="success-badge">✅ ADD SUCCESSFUL</div>

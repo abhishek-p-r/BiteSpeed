@@ -292,7 +292,30 @@
     }
   }
 
+  function ensureFavicon() {
+    const ctx = resolveBasePath();
+    const pngHref = ctx + "/images/favicon.png?v=20261214e";
+    const icoHref = ctx + "/favicon.ico?v=20261214e";
+    let iconLink = document.querySelector('link[rel="icon"]');
+    if (!iconLink) {
+      iconLink = document.createElement("link");
+      iconLink.rel = "icon";
+      iconLink.type = "image/png";
+      document.head.appendChild(iconLink);
+    }
+    iconLink.href = pngHref;
+
+    let shortcutLink = document.querySelector('link[rel="shortcut icon"]');
+    if (!shortcutLink) {
+      shortcutLink = document.createElement("link");
+      shortcutLink.rel = "shortcut icon";
+      document.head.appendChild(shortcutLink);
+    }
+    shortcutLink.href = icoHref;
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
+    ensureFavicon();
     if (!document.getElementById("promo-banner")) {
       document.body.classList.add("no-banner");
     }

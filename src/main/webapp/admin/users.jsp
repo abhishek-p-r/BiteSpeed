@@ -45,14 +45,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214e"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
+    <link rel="shortcut icon" href="<%=request.getContextPath()%>/favicon.ico?v=20261214e">
+    <link rel="apple-touch-icon" href="<%=request.getContextPath()%>/images/favicon.png?v=20261214e">
     <title>Manage Users — BiteSpeed Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/layout.css?v=20261214d">
-    <link rel="stylesheet" href="../css/style.css?v=20261214d">
+    <link rel="stylesheet" href="../css/layout.css?v=20261214e">
+    <link rel="stylesheet" href="../css/style.css?v=20261214e">
     <style>
         body { background-color: #0b0f17; color: #ecf0f1; font-family: 'Outfit', sans-serif; margin: 0; padding: 0; }
         .admin-card { background: rgba(16, 24, 40, 0.75); border: 1px solid rgba(0, 240, 255, 0.2); padding: 30px; border-radius: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
@@ -74,10 +77,6 @@
     </jsp:include>
     <div class="admin-page-shell">
     <div class="admin-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
-            <a href="dashboard.jsp" class="btn-back" style="margin:0;">← Back to Dashboard</a>
-            <a href="../index.jsp" class="btn-back" style="margin:0; color:var(--gold,#d4a853);">🏠 Return to Main Website</a>
-        </div>
         <h1>Manage Grid Users</h1>
         <p>Real-time view of registered account nodes across coordinates</p>
         

@@ -344,8 +344,9 @@ body.light-theme .mnav a {
    3B. PHONE BOTTOM NAVIGATION BAR & ADMIN SHELL
 ══════════════════════════════════════════════ */
 
+nav.mobile-bottom-nav,
 .mobile-bottom-nav {
-  display: none;
+  display: none !important;
 }
 
 .admin-page-shell {
@@ -845,8 +846,10 @@ footer {
     padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
+  nav.mobile-bottom-nav,
   .mobile-bottom-nav {
-    display: flex;
+    display: flex !important;
+    gap: 0 !important;
     align-items: stretch;
     justify-content: space-around;
     position: fixed;
