@@ -22,8 +22,9 @@
     const mnav = document.getElementById("mnav");
     const hbg = document.getElementById("hbg");
     if (mnav && hbg) {
-      mnav.classList.toggle("open");
-      hbg.classList.toggle("active");
+      const isOpen = mnav.classList.toggle("open");
+      hbg.classList.toggle("active", isOpen);
+      hbg.setAttribute("aria-expanded", String(isOpen));
     }
   };
 
@@ -33,8 +34,131 @@
     if (mnav && hbg) {
       mnav.classList.remove("open");
       hbg.classList.remove("active");
+      hbg.setAttribute("aria-expanded", "false");
     }
   };
+
+  function resolveBasePath() {
+    if (typeof window.contextPath === "string") {
+      return window.contextPath;
+    }
+    const themeScript = document.querySelector('script[src*="js/theme.js"]');
+    if (themeScript) {
+      try {
+        const scriptUrl = new URL(themeScript.getAttribute("src"), window.location.href);
+        return scriptUrl.pathname.replace(/\/js\/theme\.js.*$/, "");
+      } catch (e) { /* ignore malformed URL */ }
+    }
+    const logoLink = document.querySelector("#hdr a.logo");
+    if (logoLink) {
+      try {
+        const logoUrl = new URL(logoLink.getAttribute("href"), window.location.href);
+        return logoUrl.pathname.replace(/\/index\.jsp.*$/, "");
+      } catch (e) { /* ignore malformed URL */ }
+    }
+    return "";
+  }
+
+  function ensureHamburger(header) {
+    let hbg = document.getElementById("hbg");
+    if (!hbg) {
+      hbg = document.createElement("button");
+      hbg.className = "hamburger";
+      hbg.id = "hbg";
+      hbg.type = "button";
+      hbg.setAttribute("aria-label", "Toggle Navigation Menu");
+      hbg.innerHTML = "<span></span><span></span><span></span>";
+      const actions = header.querySelector(".hactions");
+      if (actions) {
+        actions.appendChild(hbg);
+      } else {
+        header.appendChild(hbg);
+      }
+    }
+    hbg.setAttribute("aria-expanded", "false");
+    hbg.onclick = window.toggleMnav;
+    return hbg;
+  }
+
+  function appendDrawerLink(mnav, seenHrefs, href, label, isActive, extraClass) {
+    if (!href || !label) return;
+    let normalizedHref = href;
+    try {
+      normalizedHref = new URL(href, window.location.href).href;
+    } catch (e) { /* keep raw href */ }
+    if (seenHrefs.has(normalizedHref)) return;
+    seenHrefs.add(normalizedHref);
+
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = label;
+    if (isActive) a.classList.add("active");
+    if (extraClass) a.classList.add(extraClass);
+    a.addEventListener("click", window.closeMnav);
+    mnav.appendChild(a);
+  }
+
+  function ensureMobileDrawer(header) {
+    if (document.getElementById("mnav")) return;
+
+    const mnav = document.createElement("div");
+    mnav.className = "mnav";
+    mnav.id = "mnav";
+
+    const greeting = header.querySelector(".auth-header-container .user-greeting");
+    if (greeting && greeting.textContent.trim()) {
+      const greetEl = document.createElement("div");
+      greetEl.className = "mnav-greeting";
+      greetEl.textContent = greeting.textContent.trim();
+      mnav.appendChild(greetEl);
+    }
+
+    const seenHrefs = new Set();
+    const navLinks = header.querySelectorAll("nav a[href]");
+    navLinks.forEach(link => {
+      appendDrawerLink(
+        mnav,
+        seenHrefs,
+        link.getAttribute("href"),
+        link.textContent.trim(),
+        link.classList.contains("active"),
+        ""
+      );
+    });
+
+    if (navLinks.length === 0) {
+      const ctx = resolveBasePath();
+      [
+        ["/index.jsp", "Home"],
+        ["/restaurants.jsp", "Restaurants"],
+        ["/menu.jsp", "Menu"],
+        ["/cart.jsp", "Cart"],
+        ["/orders.jsp", "Orders"]
+      ].forEach(([path, text]) => {
+        appendDrawerLink(mnav, seenHrefs, ctx + path, text, false, "");
+      });
+    }
+
+    const authLinks = header.querySelectorAll(".auth-header-container a[href]");
+    if (authLinks.length > 0) {
+      const divider = document.createElement("div");
+      divider.className = "mnav-divider";
+      mnav.appendChild(divider);
+
+      authLinks.forEach(link => {
+        appendDrawerLink(
+          mnav,
+          seenHrefs,
+          link.getAttribute("href"),
+          link.textContent.trim(),
+          link.classList.contains("active"),
+          "mnav-auth"
+        );
+      });
+    }
+
+    header.parentNode.insertBefore(mnav, header.nextSibling);
+  }
 
   // Insert theme toggle button and mobile menu dynamically once DOM is loaded
   window.addEventListener("DOMContentLoaded", () => {
@@ -76,40 +200,23 @@
       }
     }
 
-    // 2. Insert Mobile Hamburger Button and Menu Drawer
+    // 2. Ensure Mobile Hamburger Button and Menu Drawer exist and include all links
     const header = document.getElementById("hdr");
-    if (header && !document.getElementById("hbg")) {
-      // Create Hamburger
-      const hbg = document.createElement("button");
-      hbg.className = "hamburger";
-      hbg.id = "hbg";
-      hbg.onclick = window.toggleMnav;
-      hbg.innerHTML = "<span></span><span></span><span></span>";
-      
-      // Append to header (or hactions if present)
-      const actions = header.querySelector(".hactions");
-      if (actions) {
-        actions.appendChild(hbg);
-      } else {
-        header.appendChild(hbg);
-      }
-
-      // Create Mobile Drawer (.mnav)
-      const ctx = window.contextPath || (window.location.pathname.startsWith("/Food") ? "/Food" : "");
-      const mnav = document.createElement("div");
-      mnav.className = "mnav";
-      mnav.id = "mnav";
-      mnav.innerHTML = `
-        <a href="${ctx}/index.jsp" onclick="closeMnav()">Home</a>
-        <a href="${ctx}/restaurants.jsp" onclick="closeMnav()">Restaurants</a>
-        <a href="${ctx}/menu.jsp" onclick="closeMnav()">Menu</a>
-        <a href="${ctx}/cart.jsp" onclick="closeMnav()">Cart</a>
-        <a href="${ctx}/orders.jsp" onclick="closeMnav()">Orders</a>
-        <a href="${ctx}/profile.jsp" onclick="closeMnav()">Profile</a>
-      `;
-
-      // Insert mobile drawer right after the header
-      header.parentNode.insertBefore(mnav, header.nextSibling);
+    if (header) {
+      ensureHamburger(header);
+      ensureMobileDrawer(header);
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        window.closeMnav();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 960) {
+        window.closeMnav();
+      }
+    });
   });
 })();

@@ -569,19 +569,26 @@ nav a:hover::after {
 
 .mnav {
   position: fixed;
-  top: 72px;
+  top: 0;
   left: 0;
   right: 0;
+  max-height: 100vh;
+  overflow-y: auto;
   background: rgba(10, 10, 10, 0.97);
   backdrop-filter: blur(20px);
-  padding: 2rem;
+  padding: 5.5rem 1.5rem 2.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  align-items: center;
+  gap: 1.1rem;
   transform: translateY(-110%);
   transition: transform 0.4s var(--ease);
   z-index: 999;
   border-bottom: 1px solid var(--border);
+}
+
+html[data-theme="light"] .mnav {
+  background: rgba(253, 251, 247, 0.98);
 }
 
 .mnav.open {
@@ -591,8 +598,30 @@ nav a:hover::after {
 .mnav a {
   color: var(--text);
   text-decoration: none;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 500;
+}
+
+.mnav a:hover,
+.mnav a.active {
+  color: var(--gold);
+}
+
+.mnav-greeting {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--gold);
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  border-radius: 999px;
+}
+
+.mnav-divider {
+  width: 60%;
+  max-width: 240px;
+  height: 1px;
+  background: var(--border);
+  margin: 0.25rem 0;
 }
 
 /* HERO */
@@ -2255,6 +2284,20 @@ footer {
   }
 }
 
+@media (max-width: 960px) {
+  nav {
+    display: none;
+  }
+
+  .auth-header-container {
+    display: none !important;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
 @media (max-width: 768px) {
   html,
   body {
@@ -2272,22 +2315,22 @@ footer {
 
   header,
   #hdr {
-    height: auto;
-    min-height: 64px;
-    padding: 10px 14px;
-    flex-wrap: wrap;
+    height: 64px;
+    padding: 0 14px;
+    flex-wrap: nowrap;
     gap: 8px;
     max-width: 100%;
+    z-index: 1000 !important;
   }
 
   .logo {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     gap: 8px;
     flex-shrink: 0;
   }
 
   .hactions {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: flex-end;
     gap: 8px;
     max-width: 100%;
@@ -2296,25 +2339,7 @@ footer {
   }
 
   .auth-header-container {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 6px;
-    max-width: 100%;
-  }
-
-  .auth-header-container .user-greeting {
-    display: none;
-  }
-
-  .auth-header-container .auth-btn {
-    margin-right: 0 !important;
-    padding: 0 10px !important;
-    height: 32px !important;
-    line-height: 30px !important;
-    font-size: 12px !important;
-    white-space: nowrap;
+    display: none !important;
   }
 
   .cart-btn {
