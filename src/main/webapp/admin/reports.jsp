@@ -540,7 +540,7 @@
 
                                                                                                             <head>
                                                                                                                 <script
-                                                                                                                    src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
+                                                                                                                    src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
                                                                                                                 <meta
                                                                                                                     charset="UTF-8">
                                                                                                                 <meta
@@ -558,17 +558,18 @@
                                                                                                                     rel="stylesheet">
                                                                                                                 <link
                                                                                                                     rel="stylesheet"
-                                                                                                                    href="../css/style.css?v=20261214c">
-                                                                                                                <script
-                                                                                                                    src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-                                                                                                                <style>
-                                                                                                                    body {
-                                                                                                                        background-color: #0b0f17;
-                                                                                                                        color: #ecf0f1;
-                                                                                                                        font-family: 'Outfit', sans-serif;
-                                                                                                                        padding: 30px;
-                                                                                                                        margin: 0;
-                                                                                                                    }
+                                                                                                                    href="../css/variables.css">
+<link rel="stylesheet" href="../css/layout.css?v=20261214d">
+<link rel="stylesheet" href="../css/style.css?v=20261214d">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body {
+    background-color: #0b0f17;
+    color: #ecf0f1;
+    font-family: 'Outfit', sans-serif;
+    padding: 0;
+    margin: 0;
+}
 
                                                                                                                     .dashboard-container {
                                                                                                                         max-width: 1300px;
@@ -721,12 +722,19 @@
                                                                                                                         color: #2ecc71;
                                                                                                                         font-weight: 600;
                                                                                                                     }
-                                                                                                                </style>
-                                                                                                            </head>
-
-                                                                                                            <body>
-                                                                                                                <div
-                                                                                                                    class="dashboard-container">
+@media (max-width: 900px) {
+    .charts-grid-3, .table-grid-2 { grid-template-columns: 1fr !important; }
+    .data-card { overflow-x: auto; }
+    .header-actions { flex-wrap: wrap; gap: 12px; }
+}
+</style>
+</head>
+<body>
+<jsp:include page="/WEB-INF/includes/admin-navbar.jsp">
+    <jsp:param name="activeNav" value="reports" />
+</jsp:include>
+<div class="admin-page-shell">
+<div class="dashboard-container">
                                                                                                                     <div
                                                                                                                         class="header-actions">
                                                                                                                         <h1>
@@ -1207,6 +1215,7 @@
                                                                                                                             </table>
                                                                                                                         </div>
                                                                                                                     </div>
+                                                                                                                </div>
                                                                                                                 </div>
 
                                                                                                                 <script>

@@ -21,7 +21,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Profile — BiteSpeed</title>
@@ -29,9 +29,9 @@
     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/variables.css">
     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/base.css">
     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/components.css">
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/layout.css?v=20261214c">
+    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/layout.css?v=20261214d">
     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/profile.css?v=20261214c">
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/style.css?v=20261214c">
+    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/style.css?v=20261214d">
     <style>
         .profile-main { margin-top: 120px !important; padding-bottom: 60px; }
         .profile-card { max-width: 650px; margin: 0 auto; }
@@ -44,43 +44,9 @@
 <body>
     <div class="noise"></div>
 
-    <!-- HEADER -->
-    <header id="hdr">
-        <a href="<%=request.getContextPath()%>/index.jsp" class="logo">
-            <div class="logo-dot"></div>
-            BiteSpeed
-        </a>
-        <nav>
-            <a href="<%=request.getContextPath()%>/index.jsp" class="nav-link">Home</a>
-            <a href="<%=request.getContextPath()%>/restaurants.jsp" class="nav-link">Restaurants</a>
-            <a href="<%=request.getContextPath()%>/menu.jsp" class="nav-link">Menu</a>
-            <a href="<%=request.getContextPath()%>/cart.jsp" class="nav-link">Cart</a>
-            <a href="<%=request.getContextPath()%>/orders.jsp" class="nav-link">Orders</a>
-        </nav>
-        <div class="hactions">
-            <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme">
-                <svg class="theme-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="5"></circle>
-                    <line x1="12" y1="1" x2="12" y2="3"></line>
-                    <line x1="12" y1="21" x2="12" y2="23"></line>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="18.36"></line>
-                    <line x1="1" y1="12" x2="3" y2="12"></line>
-                    <line x1="21" y1="12" x2="23" y2="12"></line>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-                <svg class="theme-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-            </button>
-            <div id="auth-header-container" class="auth-header-container">
-                <span class="user-greeting" style="color:var(--text-glow); font-weight:500; margin-right:15px;">Hi, <%= loggedInUser.getFullName() %></span>
-                <a href="<%=request.getContextPath()%>/profile.jsp" class="auth-btn" style="text-decoration:none; margin-right:8px; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Profile</a>
-                <a href="<%=request.getContextPath()%>/logout" class="auth-btn" style="text-decoration:none; display:inline-block; line-height:36px; height:36px; padding:0 15px; border:1px solid var(--border-neon); border-radius:4px; font-family:'Outfit',sans-serif; font-size:14px;">Logout</a>
-            </div>
-        </div>
-    </header>
+    <jsp:include page="/WEB-INF/includes/navbar.jsp">
+        <jsp:param name="activeNav" value="profile" />
+    </jsp:include>
 
     <main class="profile-main">
         <div class="profile-card">

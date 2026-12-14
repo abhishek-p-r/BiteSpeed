@@ -75,14 +75,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Dish #<%= menuId %> — BiteSpeed Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=20261214c">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/layout.css?v=20261214d">
+    <link rel="stylesheet" href="../css/style.css?v=20261214d">
     <style>
-        body { background-color: #0b0f17; color: #ecf0f1; font-family: 'Outfit', sans-serif; padding: 40px 20px; }
+        body { background-color: #0b0f17; color: #ecf0f1; font-family: 'Outfit', sans-serif; margin: 0; padding: 0; }
         .admin-card { background: rgba(16, 24, 40, 0.85); border: 1px solid rgba(0, 240, 255, 0.25); padding: 35px; border-radius: 14px; max-width: 650px; margin: 0 auto; box-shadow: 0 10px 35px rgba(0,0,0,0.6); }
         h1 { color: #00f0ff; text-shadow: 0 0 10px rgba(0,240,255,0.3); margin-top: 0; font-size: 1.8rem; }
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -111,6 +113,10 @@
     </style>
 </head>
 <body>
+    <jsp:include page="/WEB-INF/includes/admin-navbar.jsp">
+        <jsp:param name="activeNav" value="menus" />
+    </jsp:include>
+    <div class="admin-page-shell">
     <div class="admin-card">
         <a href="menus.jsp" class="btn-back">← Back to Menu Cards</a>
         <h1>Edit Resto-Dish Item</h1>
@@ -198,6 +204,7 @@
         <% } else { %>
             <p>⚠️ Menu Item #<%= menuId %> not found in system database.</p>
         <% } %>
+    </div>
     </div>
 
     <script>

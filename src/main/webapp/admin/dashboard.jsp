@@ -81,23 +81,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= pageTitle %> — BiteSpeed</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=20261214c">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/layout.css?v=20261214d">
+    <link rel="stylesheet" href="../css/style.css?v=20261214d">
     <style>
         body {
             background-color: var(--black);
             color: var(--text);
             font-family: var(--font-sans);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: block;
             min-height: 100vh;
             margin: 0;
-            padding: 20px;
+            padding: 0;
             background-image: radial-gradient(circle at center, #151e2e 0%, #0a0a0a 100%);
         }
         .admin-card {
@@ -388,6 +388,10 @@
     </style>
 </head>
 <body>
+    <jsp:include page="/WEB-INF/includes/admin-navbar.jsp">
+        <jsp:param name="activeNav" value="dashboard" />
+    </jsp:include>
+    <div class="admin-page-center">
     <div class="admin-card <%= cardThemeClass %>">
         
         <div class="role-header-bar">
@@ -537,6 +541,7 @@
             <a href="dashboard.jsp" class="btn-home" style="border-color:#00f0ff; color:#00f0ff;">🔄 Refresh Dashboard</a>
             <a href="../index.jsp" class="btn-home">🏠 Return to Main Website</a>
         </div>
+    </div>
     </div>
 
     <!-- SCOPE SWITCHER MODAL -->

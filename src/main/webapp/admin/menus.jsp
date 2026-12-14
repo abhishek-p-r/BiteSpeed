@@ -73,14 +73,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Resto-Menu Items — BiteSpeed Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=20261214c">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/layout.css?v=20261214d">
+    <link rel="stylesheet" href="../css/style.css?v=20261214d">
     <style>
-        body { background-color: #0b0f17; color: #ecf0f1; font-family: 'Outfit', sans-serif; padding: 30px 20px; margin: 0; }
+        body { background-color: #0b0f17; color: #ecf0f1; font-family: 'Outfit', sans-serif; padding: 0; margin: 0; }
         .admin-card { background: rgba(16, 24, 40, 0.75); border: 1px solid rgba(0, 240, 255, 0.2); padding: 30px; border-radius: 14px; box-shadow: 0 10px 35px rgba(0,0,0,0.6); max-width: 1200px; margin: 0 auto; }
         .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 15px; }
         h1 { color: #00f0ff; text-shadow: 0 0 10px rgba(0,240,255,0.3); margin: 0; font-size: 1.8rem; }
@@ -104,6 +106,10 @@
     </style>
 </head>
 <body>
+    <jsp:include page="/WEB-INF/includes/admin-navbar.jsp">
+        <jsp:param name="activeNav" value="menus" />
+    </jsp:include>
+    <div class="admin-page-shell">
     <div class="admin-card">
         <div style="display:flex; justify-content:space-between; align-items:center; background: rgba(255,255,255,0.03); border: 1px solid <%= isSuperAdmin ? "rgba(0, 240, 255, 0.3)" : "rgba(212, 168, 83, 0.3)" %>; padding: 10px 16px; border-radius: 8px; margin-bottom: 20px; flex-wrap:wrap; gap:10px;">
             <span style="font-weight:700; font-size:0.85rem; color:<%= isSuperAdmin ? "#00f0ff" : "#d4a853" %>;">
@@ -213,6 +219,7 @@
                 </tbody>
             </table>
         </div>
+    </div>
     </div>
 </body>
 </html>

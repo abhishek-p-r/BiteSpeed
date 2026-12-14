@@ -10,23 +10,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modify Existing User Node — BiteSpeed Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=20261214c">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/layout.css?v=20261214d">
+    <link rel="stylesheet" href="../css/style.css?v=20261214d">
     <style>
         body {
             background-color: #0b0f17;
             color: #ecf0f1;
             font-family: 'Outfit', sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
+            display: block;
+            min-height: 100vh;
             margin: 0;
-            overflow: hidden;
+            padding: 0;
+            overflow-x: hidden;
             background-image: radial-gradient(circle at center, #151e2e 0%, #0b0f17 100%);
         }
         .admin-card {
@@ -83,6 +84,10 @@
     </style>
 </head>
 <body>
+    <jsp:include page="/WEB-INF/includes/admin-navbar.jsp">
+        <jsp:param name="activeNav" value="users" />
+    </jsp:include>
+    <div class="admin-page-center">
     <div class="admin-card">
         <h2>Modify Existing User Node</h2>
         <p>BiteSpeed Administrative panel hub coordinate. This view handles administrative config options and audits.</p>
@@ -95,6 +100,7 @@
         </div>
 
         <a href="../index.jsp" class="btn-home">Return to main deck</a>
+    </div>
     </div>
 </body>
 </html>

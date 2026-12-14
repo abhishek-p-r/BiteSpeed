@@ -2528,19 +2528,23 @@ function submitForm(e) {
 // ========= MOBILE NAV =========
 
 function toggleMnav() {
-
-  document.getElementById("mnav").classList.toggle("open");
-
-  document.getElementById("hbg").classList.toggle("active");
-
+  const mnav = document.getElementById("mnav");
+  const hbg = document.getElementById("hbg");
+  if (!mnav || !hbg) return;
+  const isOpen = mnav.classList.toggle("open");
+  hbg.classList.toggle("active", isOpen);
+  hbg.setAttribute("aria-expanded", String(isOpen));
+  document.body.classList.toggle("mnav-open", isOpen);
 }
 
 function closeMnav() {
-
-  document.getElementById("mnav").classList.remove("open");
-
-  document.getElementById("hbg").classList.remove("active");
-
+  const mnav = document.getElementById("mnav");
+  const hbg = document.getElementById("hbg");
+  if (!mnav || !hbg) return;
+  mnav.classList.remove("open");
+  hbg.classList.remove("active");
+  hbg.setAttribute("aria-expanded", "false");
+  document.body.classList.remove("mnav-open");
 }
 
 

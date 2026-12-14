@@ -83,7 +83,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Logistics Registry — BiteSpeed Admin</title>
@@ -91,7 +91,7 @@
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/layout.css?v=20261214c">
+    <link rel="stylesheet" href="../css/layout.css?v=20261214d">
     
     <style>
         body {
@@ -269,45 +269,9 @@
 <body>
     <div class="noise"></div>
 
-    <!-- HEADER -->
-    <header id="hdr">
-        <a href="<%=request.getContextPath()%>/index.jsp" class="logo">
-            <div class="logo-dot"></div> BiteSpeed Admin
-        </a>
-        <nav>
-            <a href="dashboard.jsp" class="nav-link">Dashboard</a>
-            <a href="users.jsp" class="nav-link">Users</a>
-            <a href="restaurants.jsp" class="nav-link">Restaurants</a>
-            <a href="menus.jsp" class="nav-link">Menus</a>
-            <a href="orders.jsp" class="nav-link active">Orders Log</a>
-            <a href="<%=request.getContextPath()%>/index.jsp" class="nav-link">Storefront</a>
-        </nav>
-        <div class="hactions">
-            <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme">
-                <svg class="theme-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="5"></circle>
-                    <line x1="12" y1="1" x2="12" y2="3"></line>
-                    <line x1="12" y1="21" x2="12" y2="23"></line>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                    <line x1="1" y1="12" x2="3" y2="12"></line>
-                    <line x1="21" y1="12" x2="23" y2="12"></line>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-                <svg class="theme-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-            </button>
-            <div class="auth-header-container">
-                <span class="user-greeting" style="color:var(--gold); font-weight:500; margin-right:15px;">Admin: <%= loggedInUser.getFullName() %></span>
-                <a href="<%=request.getContextPath()%>/logout" class="auth-btn" style="text-decoration:none;">Logout</a>
-            </div>
-            <button class="hamburger" id="hbg" onclick="toggleMnav()">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </header>
+    <jsp:include page="/WEB-INF/includes/admin-navbar.jsp">
+        <jsp:param name="activeNav" value="orders" />
+    </jsp:include>
 
     <div class="admin-container">
         <div style="display:flex; justify-content:space-between; align-items:center; background: rgba(255,255,255,0.03); border: 1px solid <%= isSuperAdmin ? "rgba(0, 240, 255, 0.3)" : "rgba(212, 168, 83, 0.3)" %>; padding: 12px 18px; border-radius: 10px; margin-bottom: 25px; flex-wrap:wrap; gap:10px;">
@@ -336,7 +300,7 @@
             </div>
         </div>
 
-        <div class="table-card">
+        <div class="table-card admin-table-wrap">
             <% if (orders != null && !orders.isEmpty()) { %>
                 <table class="orders-table">
                     <thead>

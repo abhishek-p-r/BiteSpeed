@@ -66,20 +66,23 @@
                                     <html lang="en">
 
                                     <head>
-                                        <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
+                                        <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
                                         <meta charset="UTF-8">
                                         <meta name="viewport" content="width=device-width, initial-scale=1.0">
                                         <title>Financial Payments Registry — BiteSpeed Admin</title>
                                         <link
                                             href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
                                             rel="stylesheet">
-                                        <link rel="stylesheet" href="../css/style.css?v=20261214c">
+                                        <link rel="stylesheet" href="../css/variables.css">
+                                        <link rel="stylesheet" href="../css/layout.css?v=20261214d">
+                                        <link rel="stylesheet" href="../css/style.css?v=20261214d">
                                         <style>
                                             body {
                                                 background-color: #0b0f17;
                                                 color: #ecf0f1;
                                                 font-family: 'Outfit', sans-serif;
-                                                padding: 40px;
+                                                margin: 0;
+                                                padding: 0;
                                             }
 
                                             .admin-card {
@@ -182,6 +185,10 @@
                                     </head>
 
                                     <body>
+                                         <jsp:include page="/WEB-INF/includes/admin-navbar.jsp">
+                                             <jsp:param name="activeNav" value="payments" />
+                                         </jsp:include>
+                                         <div class="admin-page-shell">
                                          <div class="admin-card">
                                              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
                                                  <a href="dashboard.jsp" class="btn-back" style="margin:0;">← Back to Dashboard</a>
@@ -201,6 +208,7 @@
                                                 <a href="payments.jsp?mode=ONLINE" class="tab-btn <%= "ONLINE".equalsIgnoreCase(modeFilter) ? "active" : "" %>">💳 UPI / Card Online</a>
                                             </div>
 
+                                            <div class="table-responsive">
                                             <table class="admin-table">
                                                 <thead>
                                                     <tr>
@@ -251,6 +259,8 @@
                                                             <% } %>
                                                 </tbody>
                                             </table>
+                                            </div>
+                                        </div>
                                         </div>
                                     </body>
 

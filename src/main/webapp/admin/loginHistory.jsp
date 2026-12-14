@@ -41,19 +41,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214c"></script>
+    <script src="<%=request.getContextPath()%>/js/theme.js?v=20261214d"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Security Audit Log — BiteSpeed Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=20261214c">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/layout.css?v=20261214d">
+    <link rel="stylesheet" href="../css/style.css?v=20261214d">
     <style>
         body {
             background-color: var(--black);
             color: var(--text);
             font-family: var(--font-sans);
             margin: 0;
-            padding: 40px;
+            padding: 0;
             background-image: radial-gradient(circle at center, #151e2e 0%, #0a0a0a 100%);
             min-height: 100vh;
         }
@@ -203,6 +205,10 @@
 </head>
 <body>
     <div class="noise"></div>
+    <jsp:include page="/WEB-INF/includes/admin-navbar.jsp">
+        <jsp:param name="activeNav" value="loginHistory" />
+    </jsp:include>
+    <div class="admin-page-shell">
     <div class="dashboard-container">
         <div class="header-actions">
             <h1>Security Audit Log</h1>
@@ -217,6 +223,7 @@
                 This access log records user authentication milestones. System coordinates list the active account nodes and their last verified login sessions.
             </p>
 
+            <div class="table-responsive">
             <table class="audit-table">
                 <thead>
                     <tr>
@@ -263,7 +270,9 @@
                     <% } %>
                 </tbody>
             </table>
+            </div>
         </div>
+    </div>
     </div>
 </body>
 </html>
